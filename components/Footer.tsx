@@ -9,8 +9,8 @@ export default function Footer() {
         <nav className="ft-nav">{NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}</nav>
         <p>{SITE.name} 사업자등록번호 {SITE.bizNo}</p>
         <p>{SITE.address}</p>
-        <p>전화 <a href={SITE.phoneHref}>{SITE.phone}</a></p>
-        <p className="ft-c">© {new Date().getFullYear()} CHRONOZONE. 대표자명, 영업시간은 추후 업데이트됩니다.</p>
+        <p>전화 <a href={SITE.phoneHref}>{SITE.phone}</a> (24시간 상담 가능)</p>
+        <p className="ft-c">© {new Date().getFullYear()} CHRONOZONE. All rights reserved.</p>
       </div>
     </footer>
   );

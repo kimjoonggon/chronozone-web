@@ -11,7 +11,7 @@ import { BRANDS } from '@/lib/brands';
 import { REGIONS, GROUPS } from '@/lib/regions';
 import { CONDITIONS } from '@/lib/conditions';
 import { GUIDES } from '@/lib/guides';
-import { SELL_METHODS, MARKET_VARIANTS } from '@/lib/common';
+import { SELL_METHODS } from '@/lib/common';
 
 const FAQ = [
   { q: '보증서와 박스가 없어도 매입되나요?', a: '네, 가능해요. 보증서와 박스가 있으면 평가에 유리하지만, 시계만 있어도 매입해요. 사진 2~3장이면 대략적인 시세를 먼저 안내해 드려요.' },
@@ -19,6 +19,7 @@ const FAQ = [
   { q: '매입할 때 필요한 서류가 있나요?', a: '신분증만 있으면 됩니다.' },
   { q: '택배로도 매입이 가능한가요?', a: '네, 가능해요. 먼저 사진으로 대략적인 시세를 안내받고, 금액에 동의하시면 진행해요. 시계부터 무작정 보내시면 안 되고, 견적에 동의하신 경우에만 진행해요.' },
   { q: '대금은 언제 받나요?', a: '금액에 동의하시면 당일 현금 지급 또는 즉시 이체로 받으실 수 있어요.' },
+  { q: '상담은 몇 시까지 가능한가요?', a: '24시간 상담 가능해요. 편한 시간에 카톡으로 사진을 보내주시거나 전화로 문의해 주세요.' },
 ];
 
 const jsonLd = {
@@ -72,10 +73,17 @@ const COND_PHOTO: Record<string, string> = {
   fullset: '/images/models/rolex/datejust-178384/1.jpg',
 };
 
-const HOME_GUIDES = ['sell-now-or-wait', 'process', 'estimate-vs-final'];
+const HOME_GUIDES = ['sell-now-or-wait', 'process', 'courier', 'authenticity', 'estimate-vs-final', 'inheritance-gift'];
+
+// 홈 전용 짧은 비교 문구
+const SELL_BRIEF: Record<string, { pro: string; con: string }> = {
+  '개인 거래': { pro: '수수료 없이 가격을 직접 정해요', con: '구매자 찾기, 흥정, 분쟁이 부담돼요' },
+  '전문 매장 거래': { pro: '전문가가 직접 보고 바로 제안해요', con: '매장까지 가야 하고 제안이 제각각이에요' },
+  '위탁 판매': { pro: '희망 가격에 가깝게 팔릴 수 있어요', con: '기간이 정해지지 않고 수수료가 들어요' },
+  '즉시 매입': { pro: '동의하면 당일 지급, 기다림이 없어요', con: '직접 파는 것보다 금액이 낮을 수 있어요' },
+};
 
 export default function Home() {
-  const market = MARKET_VARIANTS[2];
   const guides = HOME_GUIDES.map((s) => GUIDES.find((g) => g.slug === s)!).filter(Boolean);
   return (
     <>
@@ -99,6 +107,7 @@ export default function Home() {
           <h1>내 <TypingTitle />,<br />얼마 받을 수 있을까?</h1>
           <p className="lead">사진 2~3장이면 대략적인 시세를 바로 알려드려요. 보증서와 박스 없어도, 스크래치가 있어도 일단 물어보세요.</p>
           <ContactPair className="hb" />
+          <div className="hnote"><i />카톡과 전화 모두 24시간 상담 가능해요</div>
         </div>
       </section>
 
@@ -145,11 +154,9 @@ export default function Home() {
               <Reveal delay={150}>
                 <div className="pc">
                   <div className="pc-img stk">
-                    <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="서브마리너 사진 예시 1" loading="lazy" />
-                    <img src="/images/models/rolex/submariner-126613lb/2.jpg" alt="서브마리너 사진 예시 2" loading="lazy" />
-                    <img src="/images/models/rolex/submariner-126613lb/3.jpg" alt="서브마리너 사진 예시 3" loading="lazy" />
+                    <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="서브마리너 사진 예시" loading="lazy" />
                   </div>
-                  <div className="pc-t"><em>1</em><b>사진 보내기</b><p>정면, 측면, 뒷면 중 2~3장만 카톡으로 보내주세요.</p></div>
+                  <div className="pc-t"><div className="hd"><em>1</em><b>사진 보내기</b></div><p>정면, 측면, 뒷면 중 2~3장만 카톡으로 보내주세요.</p></div>
                 </div>
               </Reveal>
               <Reveal delay={300}>
@@ -157,16 +164,20 @@ export default function Home() {
                   <div className="pc-img chat">
                     <span className="me">롤렉스 서브마리너 팔려고 하는데 시세 좀 알 수 있을까요?</span>
                     <span className="we">안녕하세요, 크로노존입니다. 정면, 측면, 뒷면 사진 2~3장만 보내주세요.</span>
-                    <span className="me">사진 3장 보냈어요</span>
+                    <span className="me ph">
+                      <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="" loading="lazy" />
+                      <img src="/images/models/rolex/submariner-126613lb/2.jpg" alt="" loading="lazy" />
+                      <img src="/images/models/rolex/submariner-126613lb/3.jpg" alt="" loading="lazy" />
+                    </span>
                     <span className="we">확인했어요. 대략적인 시세 먼저 안내드릴게요.</span>
                   </div>
-                  <div className="pc-t"><em>2</em><b>대략적인 시세 안내</b><p>담당자가 모델과 상태를 확인하고 먼저 알려드려요.</p></div>
+                  <div className="pc-t"><div className="hd"><em>2</em><b>대략적인 시세 안내</b></div><p>담당자가 모델과 상태를 확인하고 먼저 알려드려요.</p></div>
                 </div>
               </Reveal>
               <Reveal delay={450}>
                 <div className="pc">
                   <div className="pc-img full"><img src="/images/home/home-extra.jpg" alt="감정 후 당일 지급" loading="lazy" /><span>당일 지급</span></div>
-                  <div className="pc-t"><em>3</em><b>동의하면 진행</b><p>출장 또는 택배로 진행하고, 당일 지급해요.</p></div>
+                  <div className="pc-t"><div className="hd"><em>3</em><b>동의하면 진행</b></div><p>동의하시면 출장 또는 택배로 진행하고 당일 지급해요.</p></div>
                 </div>
               </Reveal>
             </div>
@@ -183,10 +194,9 @@ export default function Home() {
               <p className="body">시세만 물어보는 분들도 많아요. 사진 견적은 무료이고, 안내드린 금액이 마음에 들지 않으면 그냥 마치셔도 괜찮아요. 다른 업체와 비교해 본 뒤에 정하셔도 돼요.</p>
             </Reveal>
             <div className="bento">
-              <Reveal delay={100}><div className="bx w"><small>어디서든</small><div><b>전국 출장, 택배</b><p>가까운 곳이면 직접 찾아가요</p></div></div></Reveal>
+              <Reveal delay={100}><div className="bx w"><small>어디서든</small><div><b>전국 어디든<br />출장 또는 택배로</b><p>계신 곳으로 감정사가 찾아가고, 멀면 택배로도 가능해요</p><div className="pl"><span>전국 출장</span><span>택배 매입</span><span>당일 지급</span></div></div></div></Reveal>
               <Reveal delay={200}><div className="bx"><small>비용</small><div><b>견적 무료</b><p>안 팔아도 괜찮아요</p></div></div></Reveal>
               <Reveal delay={300}><div className="bx"><small>준비물</small><div><b>신분증만</b><p>서류는 이것만 있으면 돼요</p></div></div></Reveal>
-              <Reveal delay={400}><div className="bx"><small>비교</small><div><b>다른 곳과 비교해도 돼요</b><p>금액이 안 맞으면 그냥 마치셔도 괜찮아요</p></div></div></Reveal>
             </div>
           </div>
         </section>
@@ -198,7 +208,7 @@ export default function Home() {
             <Reveal><div className="k">SAME DAY</div></Reveal>
             <Reveal delay={150}><div className="sub"><span className="hl">당일</span> 그 자리에서 지급해요</div></Reveal>
             <Reveal delay={300}><p>금액에 동의하시면 바로 진행해요.<br />견적만 받아보고 안 팔아도 괜찮아요.</p></Reveal>
-            <Reveal delay={450}><div className="pills"><span>현금</span><span>즉시 이체</span><span>전국 출장, 택배</span></div></Reveal>
+            <Reveal delay={450}><div className="pills"><span>현금</span><span>즉시 이체</span><span>전국 출장, 택배</span><span>24시간 상담</span></div></Reveal>
           </div>
         </section>
 
@@ -209,15 +219,21 @@ export default function Home() {
             <Reveal delay={100}><h2>어떻게 파는 게<br />나에게 맞을까요?</h2></Reveal>
             <Reveal delay={150}><p className="body">시계를 정리하는 방법은 크게 네 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p></Reveal>
             <div className="cmp4">
-              {SELL_METHODS.map((m, i) => (
-                <Reveal key={m.title} delay={i * 90}>
-                  <div className={`cmp-c hv ${m.title === '즉시 매입' ? 'pick' : ''}`}>
-                    <b>{m.title}</b><small>{m.sub}</small>
-                    <p><em>장점</em>{m.pro}</p>
-                    <p><em>단점</em>{m.con}</p>
-                  </div>
-                </Reveal>
-              ))}
+              {SELL_METHODS.map((m, i) => {
+                const br = SELL_BRIEF[m.title];
+                const pick = m.title === '즉시 매입';
+                return (
+                  <Reveal key={m.title} delay={i * 90}>
+                    <div className={`sm ${pick ? 'pick' : ''}`}>
+                      <div className="sm-h"><span className="sm-n">0{i + 1}</span>{pick && <span className="sm-b">크로노존</span>}</div>
+                      <b>{m.title}</b>
+                      <small>{m.sub}</small>
+                      <div className="sm-r pro"><em>장점</em><p>{br.pro}</p></div>
+                      <div className="sm-r con"><em>단점</em><p>{br.con}</p></div>
+                    </div>
+                  </Reveal>
+                );
+              })}
             </div>
             <Link href="/guide/sell-methods" className="more">가이드에서 자세히 보기 →</Link>
           </div>
@@ -262,8 +278,12 @@ export default function Home() {
                   </Link>
                 </Reveal>
               ))}
+              <Reveal delay={270}>
+                <Link href="/condition" className="cc all">
+                  <div className="cc-in"><b>상태별 전체 보기</b><small>상태별 안내를 한눈에 확인해요</small><span>→</span></div>
+                </Link>
+              </Reveal>
             </div>
-            <Link href="/condition" className="more">상태별 전체 보기 →</Link>
           </div>
         </section>
 
@@ -273,9 +293,7 @@ export default function Home() {
             <Reveal><div className="kick">시장 이야기</div></Reveal>
             <Reveal delay={100}><h2>지금 팔까,<br />더 기다릴까</h2></Reveal>
             <Reveal delay={150}>
-              <div className="mk">
-                {market.map((t) => <p key={t} className="body">{t}</p>)}
-              </div>
+              <p className="body mk">요즘은 경기 불안과 환율 부담 때문에 중고 시계 시장도 예전 같지 않다는 이야기가 많아요. 앞으로 어떻게 될지는 누구도 장담할 수 없어서, 팔 마음이 조금이라도 있다면 먼저 지금 시세부터 확인해 보는 분이 늘고 있어요.</p>
             </Reveal>
             <div className="ggrid">
               {guides.map((g, i) => (

@@ -17,9 +17,9 @@ export function ContactPair({ kakaoLabel, telLabel, className = '' }: Props) {
   );
 }
 /** 모바일 하단 고정 바 + PC 우측 하단 플로팅 (CSS로 전환) */
-export function FixedContact({ kakaoLabel = '카톡 견적', telLabel = '전화 상담' }: Props) {
+export function FixedContact({ kakaoLabel = '카톡 견적', telLabel = '전화 상담', home = false }: Props & { home?: boolean }) {
   return (
-    <div className="fixed-contact">
+    <div className={`fixed-contact${home ? ' fc-home' : ''}`}>
       <KakaoButton label={kakaoLabel} />
       <TelButton label={telLabel} />
     </div>

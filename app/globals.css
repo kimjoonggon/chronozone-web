@@ -236,17 +236,18 @@ ul.bl li:before{content:'';position:absolute;left:4px;top:1.15em;width:8px;heigh
 .top.home .hd-btns{display:none!important}
 .top.home:before{display:none}
 .top>.hbgs{position:absolute;inset:-70px 0;z-index:0;transform:translate3d(0,var(--py,0px),0);will-change:transform;background:var(--dark)}
-.hs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;filter:saturate(.9) contrast(1.05);animation:hfade 16s linear infinite}
+.hs{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity;animation:hfade 16s linear infinite}
 @keyframes hfade{0%{opacity:0}6.25%{opacity:1}25%{opacity:1}31.25%{opacity:0}100%{opacity:0}}
 .top.home .lead{margin-top:30px}
 .hnote{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:var(--t4);font-weight:700;color:#C3CAD6}
-.hnote i{width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pulse 2s ease-out infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.hnote i{position:relative;width:8px;height:8px;border-radius:50%;background:#3DDC84;flex:none}
+.hnote i:after{content:'';position:absolute;inset:0;border-radius:50%;background:#3DDC84;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
 .fixed-contact{transition:opacity .35s ease,transform .35s ease}
-body:has(.top.home):not(.past-hero) .fixed-contact{opacity:0;transform:translateY(24px);pointer-events:none}
+.fixed-contact.fc-home:not(.show){opacity:0;transform:translateY(24px);pointer-events:none}
 .top>.shine{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.shine:before{content:'';position:absolute;top:-20%;bottom:-20%;width:20%;left:-30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:sweep 8s ease-in-out infinite}
-@keyframes sweep{0%{left:-30%}55%,100%{left:130%}}
+.shine:before{content:'';position:absolute;top:-20%;bottom:-20%;width:20%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-150%) skewX(-18deg);animation:sweep 8s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-150%) skewX(-18deg)}55%,100%{transform:translateX(650%) skewX(-18deg)}}
 .spk{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px rgba(150,190,255,.8);opacity:0;animation:tw 3.4s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.shine:before,.spk{animation:none}.top>.hbgs{transform:none}}

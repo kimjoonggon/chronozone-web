@@ -176,7 +176,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={450}>
                 <div className="pc">
-                  <div className="pc-img full"><img src="/images/home/home-extra.jpg" alt="감정 후 당일 지급" loading="lazy" /><span>당일 지급</span></div>
+                  <div className="pc-img full"><img src="/images/home/step-cash.jpg" alt="당일 지급 현금" loading="lazy" /><span>당일 지급</span></div>
                   <div className="pc-t"><div className="hd"><em>3</em><b>동의하면 진행</b></div><p>동의하시면 출장 또는 택배로 진행하고 당일 지급해요.</p></div>
                 </div>
               </Reveal>

@@ -220,10 +220,9 @@ export default function Home() {
             <div className="cmp4">
               {SELL_METHODS.filter((m) => m.title !== '전문 매장 거래').map((m, i) => {
                 const br = SELL_BRIEF[m.title];
-                const pick = m.title === '즉시 매입';
                 return (
                   <Reveal key={m.title} delay={i * 90}>
-                    <div className={`sm ${pick ? 'pick' : ''}`}>
+                    <div className={`sm c${i + 1}`}>
                       <div className="sm-h"><span className="sm-n">0{i + 1}</span></div>
                       <b>{m.title}</b>
                       <small>{m.sub}</small>

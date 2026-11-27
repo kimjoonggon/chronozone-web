@@ -64,7 +64,8 @@ b,strong{font-weight:800}
 .kick{font-size:var(--t4);font-weight:700;color:var(--blue);margin-bottom:8px}
 h2{font-size:var(--t2);font-weight:800;letter-spacing:-.035em;line-height:1.35;margin-bottom:18px;text-wrap:balance}
 @media (max-width:899px){h2 br{display:none}}
-.body{line-height:1.75;color:#4E5968;margin:0 0 14px}.body b{color:var(--ink)}
+.body{line-height:1.6;color:#4E5968;margin:0 0 16px}
+.body.ds span{display:block}.body.ds span+span{margin-top:12px}.body b{color:var(--ink)}
 .note{font-size:var(--t4);color:#8B95A1;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
 .chips a{font-size:var(--t4);font-weight:700;background:var(--g2);border-radius:100px;padding:10px 15px}
@@ -171,7 +172,8 @@ details.faq p{line-height:1.7;color:#4E5968;padding:0 0 16px}
   .hb{display:flex;gap:10px;margin-top:34px}.hb .btn{width:168px;height:56px;border-radius:14px}
   .white,.gray{padding:80px 56px}
   h2{margin-bottom:34px;letter-spacing:-.04em;line-height:1.3}
-  .body{line-height:1.85}
+  .body{line-height:1.65}
+  .body.ds span+span{margin-top:14px}
   .sum{padding:24px 28px;border-radius:22px}
   .two{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
   .side{position:sticky;top:24px;margin-top:0;padding:30px;border-radius:26px}

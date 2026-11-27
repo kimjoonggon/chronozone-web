@@ -134,10 +134,7 @@ export default function Home() {
                     <Link href={`/brand/${b.slug}`} className="bc">
                       <img src={c.photo} alt={`${b.name} 매입`} loading="lazy" />
                       <div className="bc-in">
-                        <div className="bc-t">
-                          <img className="bc-logo" src={`/logos/${b.slug}-w.png`} alt="" loading="lazy" />
-                          <b>{b.name}</b>
-                        </div>
+                        <img className="bc-logo" src={`/logos/mark/${b.slug}.png`} alt={b.name} loading="lazy" />
                         <span className="go" aria-hidden="true">→</span>
                       </div>
                     </Link>

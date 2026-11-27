@@ -61,7 +61,11 @@ const BRAND_CARDS: { slug: string; photo: string }[] = [
   { slug: 'patek', photo: '/images/brand/brand-patek.jpg' },
   { slug: 'ap', photo: '/images/brand/brand-ap.jpg' },
   { slug: 'iwc', photo: '/images/brand/brand-iwc.jpg' },
+  { slug: 'vacheron', photo: '/images/brand/brand-vacheron.jpg' },
+  { slug: 'hublot', photo: '/images/hero/hublot.jpg' },
+  { slug: 'zenith', photo: '/images/hero/zenith.jpg' },
 ];
+const BRAND_SHORT: Record<string, string> = { vacheron: '바쉐론' };
 
 const COND_PHOTO: Record<string, string> = {
   'no-warranty': '/images/region/region-white.jpg',
@@ -107,7 +111,6 @@ export default function Home() {
           <h1>내 <TypingTitle />,<br />얼마 받을 수 있을까?</h1>
           <p className="lead">사진 2~3장이면 대략적인 시세를 바로 알려드려요. 보증서와 박스 없어도, 스크래치가 있어도 일단 물어보세요.</p>
           <ContactPair className="hb" />
-          <div className="hnote"><i />카톡과 전화 모두 24시간 상담 가능해요</div>
         </div>
       </section>
 
@@ -132,9 +135,8 @@ export default function Home() {
                     <Link href={`/brand/${b.slug}`} className="bc">
                       <img src={c.photo} alt={`${b.name} 매입`} loading="lazy" />
                       <div className="bc-in">
-                        <img className="bc-logo" src={`/logos/${b.slug}-w.png`} alt="" loading="lazy" />
-                        <b>{b.name}</b>
-                        <small className="go">시세 보기 →</small>
+                        <b>{BRAND_SHORT[b.slug] ?? b.name}</b>
+                        <span className="go"><i>시세 보기 </i>→</span>
                       </div>
                     </Link>
                   </Reveal>
@@ -148,7 +150,7 @@ export default function Home() {
         {/* 3. 진행 방법 */}
         <section className="gray tall">
           <div className="wrap">
-            <Reveal><div className="kick">진행 방법</div></Reveal>
+            <Reveal><div className="kick">진행 절차</div></Reveal>
             <Reveal delay={150}><h2>사진 2~3장이면<br />시작할 수 있어요</h2></Reveal>
             <div className="pcs">
               <Reveal delay={150}>
@@ -156,13 +158,12 @@ export default function Home() {
                   <div className="pc-img stk">
                     <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="서브마리너 사진 예시" loading="lazy" />
                   </div>
-                  <div className="pc-t"><div className="hd"><em>1</em><b>사진 보내기</b></div><p>정면, 측면, 뒷면 중 2~3장만 카톡으로 보내주세요.</p></div>
+                  <div className="pc-t"><div className="stp"><em>1</em><b>사진 보내기</b></div><p>정면, 측면, 뒷면 중 2~3장만 카톡으로 보내주세요.</p></div>
                 </div>
               </Reveal>
               <Reveal delay={300}>
                 <div className="pc">
                   <div className="pc-img chat">
-                    <span className="me">롤렉스 서브마리너 팔려고 하는데 시세 좀 알 수 있을까요?</span>
                     <span className="we">안녕하세요, 크로노존입니다. 정면, 측면, 뒷면 사진 2~3장만 보내주세요.</span>
                     <span className="me ph">
                       <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="" loading="lazy" />
@@ -171,13 +172,13 @@ export default function Home() {
                     </span>
                     <span className="we">확인했어요. 대략적인 시세 먼저 안내드릴게요.</span>
                   </div>
-                  <div className="pc-t"><div className="hd"><em>2</em><b>대략적인 시세 안내</b></div><p>담당자가 모델과 상태를 확인하고 먼저 알려드려요.</p></div>
+                  <div className="pc-t"><div className="stp"><em>2</em><b>대략적인 시세 안내</b></div><p>담당자가 모델과 상태를 확인하고 먼저 알려드려요.</p></div>
                 </div>
               </Reveal>
               <Reveal delay={450}>
                 <div className="pc">
-                  <div className="pc-img full"><img src="/images/home/step-cash.jpg" alt="당일 지급 현금" loading="lazy" /><span>당일 지급</span></div>
-                  <div className="pc-t"><div className="hd"><em>3</em><b>동의하면 진행</b></div><p>동의하시면 출장 또는 택배로 진행하고 당일 지급해요.</p></div>
+                  <div className="pc-img full"><img src="/images/home/step-cash.jpg" alt="당일 지급 현금" loading="lazy" /></div>
+                  <div className="pc-t"><div className="stp"><em>3</em><b>당일 지급</b></div><p>동의하시면 출장 또는 택배로 진행하고 당일 지급해요.</p></div>
                 </div>
               </Reveal>
             </div>
@@ -217,15 +218,15 @@ export default function Home() {
           <div className="wrap">
             <Reveal><div className="kick">판매 방법 비교</div></Reveal>
             <Reveal delay={100}><h2>어떻게 파는 게<br />나에게 맞을까요?</h2></Reveal>
-            <Reveal delay={150}><p className="body">시계를 정리하는 방법은 크게 네 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p></Reveal>
+            <Reveal delay={150}><p className="body">시계를 정리하는 방법은 크게 세 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p></Reveal>
             <div className="cmp4">
-              {SELL_METHODS.map((m, i) => {
+              {SELL_METHODS.filter((m) => m.title !== '전문 매장 거래').map((m, i) => {
                 const br = SELL_BRIEF[m.title];
                 const pick = m.title === '즉시 매입';
                 return (
                   <Reveal key={m.title} delay={i * 90}>
                     <div className={`sm ${pick ? 'pick' : ''}`}>
-                      <div className="sm-h"><span className="sm-n">0{i + 1}</span>{pick && <span className="sm-b">크로노존</span>}</div>
+                      <div className="sm-h"><span className="sm-n">0{i + 1}</span></div>
                       <b>{m.title}</b>
                       <small>{m.sub}</small>
                       <div className="sm-r pro"><em>장점</em><p>{br.pro}</p></div>

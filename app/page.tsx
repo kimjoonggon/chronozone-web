@@ -232,9 +232,8 @@ export default function Home() {
                 return (
                   <Reveal key={m.title} delay={i * 90}>
                     <div className={`sm c${i + 1}`}>
-                      <div className="sm-h"><span className="sm-n">0{i + 1}</span></div>
+                      <div className="sm-h"><span className="sm-n">0{i + 1}</span><small>{m.sub}</small></div>
                       <b>{m.title}</b>
-                      <small>{m.sub}</small>
                       <div className="sm-r pro"><em>장점</em><p>{br.pro}</p></div>
                       <div className="sm-r con"><em>단점</em><p>{br.con}</p></div>
                     </div>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'ko_KR', siteName: SITE.name, url: SITE.url },
   robots: { index: true, follow: true },
   // 서치어드바이저·서치콘솔에서 받은 코드를 아래에 넣으면 돼요
-  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION, other: { 'naver-site-verification': process.env.NEXT_PUBLIC_NAVER_VERIFICATION ?? '' } },
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION, other: { 'naver-site-verification': '7cc534d509de37cef860e5f73aae6a75e104b827' } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

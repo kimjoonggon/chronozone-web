@@ -196,15 +196,15 @@ export default function Home() {
         {/* 4. 이용 안내 */}
         <section className="white tall">
           <div className="wrap">
-            <Reveal><div className="kick">이용 안내</div></Reveal>
+            <Reveal><div className="kick">안심 판매</div></Reveal>
             <Reveal delay={100}><h2>부담 없이 <br />판매할 수 있어요</h2></Reveal>
             <Reveal delay={150}>
-              <Sentences className="body" text="시세만 물어보는 분들도 많아요. 사진 견적은 무료이고, 안내드린 금액이 마음에 들지 않으면 그냥 마치셔도 괜찮아요. 다른 업체와 비교해 본 뒤에 정하셔도 돼요." />
+              <Sentences className="body" text="시세만 물어보는 분들도 많아요. 안내드린 금액이 마음에 들지 않으면 팔지 않으셔도 괜찮아요. 다른 업체와 비교해 보신 뒤에 정하셔도 돼요." />
             </Reveal>
             <div className="bento">
               <Reveal delay={100}><div className="bx w"><small>어디서든</small><div><b>전국 어디든<br />출장 또는 택배로</b><p>계신 곳으로 감정사가 찾아가고, 멀면 택배로도 가능해요</p><div className="pl"><span>전국 출장</span><span>택배 매입</span><span>당일 지급</span></div></div></div></Reveal>
-              <Reveal delay={200}><div className="bx"><small>비용</small><div><b>견적 무료</b><p>안 팔아도 괜찮아요</p></div></div></Reveal>
-              <Reveal delay={300}><div className="bx"><small>준비물</small><div><b>신분증만</b><p>다른 서류는 없어요</p></div></div></Reveal>
+              <Reveal delay={200}><div className="bx"><small>비용</small><div><b>견적 무료</b><p>사진 견적에 비용은 없어요</p></div></div></Reveal>
+              <Reveal delay={300}><div className="bx"><small>준비물</small><div><b>신분증만</b><p>다른 서류는 필요 없어요</p></div></div></Reveal>
             </div>
           </div>
         </section>
@@ -215,7 +215,7 @@ export default function Home() {
           <div className="wrap">
             <Reveal><div className="k">SAME DAY</div></Reveal>
             <Reveal delay={150}><div className="sub"><span className="hl">당일</span> 그 자리에서 지급해요</div></Reveal>
-            <Reveal delay={300}><p>금액에 동의하시면 바로 진행해요.<br />견적만 받아보고 안 팔아도 괜찮아요.</p></Reveal>
+            <Reveal delay={300}><p>금액에 동의하시면 바로 진행해요.<br />현금이든 이체든, 원하시는 방식으로 받으실 수 있어요.</p></Reveal>
             <Reveal delay={450}><div className="pills"><span>현금</span><span>즉시 이체</span><span>전국 출장, 택배</span><span>24시간 상담</span></div></Reveal>
           </div>
         </section>

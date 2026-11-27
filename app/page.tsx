@@ -305,7 +305,6 @@ export default function Home() {
                 </Reveal>
               ))}
             </div>
-            <Link href="/guide" className="more">가이드 전체 보기 →</Link>
           </div>
         </section>
 

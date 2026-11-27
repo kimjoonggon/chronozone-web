@@ -231,7 +231,8 @@ ul.bl li{position:relative;padding:10px 0 10px 22px;line-height:1.65;color:#4E59
 ul.bl li:before{content:'';position:absolute;left:4px;top:1.15em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
 /* ===== 홈 개편 ===== */
 /* 히어로: 모바일에서도 본문 버튼 노출, 헤더 버튼과 고정 버튼은 스크롤 후에만 */
-.top.home{height:560px}
+.top.home{height:max(560px,88svh);display:flex;flex-direction:column;justify-content:center}
+.top.home .pad{width:100%;margin-top:36px}
 .top.home .hb{display:flex;gap:8px;margin-top:26px}.top.home .hb .btn{flex:1;height:52px}
 .top.home .hd-btns{display:none!important}
 .top.home:before{display:none}
@@ -372,7 +373,8 @@ ul.bl li:before{content:'';position:absolute;left:4px;top:1.15em;width:8px;heigh
 .gc:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(25,31,40,.12)}
 
 @media (min-width:900px){
-  .top.home{height:700px}
+  .top.home{height:max(700px,100vh)}
+  .top.home .pad{margin:30px auto 0}
   .top.home .hb{margin-top:34px}.top.home .hb .btn{flex:none;width:168px;height:56px}
   .top.home .lead{margin-top:0}
   .mq{padding:26px 0}.mq img{height:28px;width:120px;margin-right:64px}

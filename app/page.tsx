@@ -65,7 +65,6 @@ const BRAND_CARDS: { slug: string; photo: string }[] = [
   { slug: 'hublot', photo: '/images/hero/hublot.jpg' },
   { slug: 'zenith', photo: '/images/hero/zenith.jpg' },
 ];
-const BRAND_SHORT: Record<string, string> = { vacheron: '바쉐론' };
 
 const COND_PHOTO: Record<string, string> = {
   'no-warranty': '/images/region/region-white.jpg',
@@ -135,8 +134,11 @@ export default function Home() {
                     <Link href={`/brand/${b.slug}`} className="bc">
                       <img src={c.photo} alt={`${b.name} 매입`} loading="lazy" />
                       <div className="bc-in">
-                        <b>{BRAND_SHORT[b.slug] ?? b.name}</b>
-                        <span className="go"><i>시세 보기 </i>→</span>
+                        <div className="bc-t">
+                          <img className="bc-logo" src={`/logos/${b.slug}-w.png`} alt="" loading="lazy" />
+                          <b>{b.name}</b>
+                        </div>
+                        <span className="go" aria-hidden="true">→</span>
                       </div>
                     </Link>
                   </Reveal>

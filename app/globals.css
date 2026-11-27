@@ -365,11 +365,12 @@ ul.bl li:before{content:'';position:absolute;left:4px;top:1.15em;width:8px;heigh
 .cc.all .cc-in span{display:block;font-size:var(--t2);margin-top:10px;transition:transform .35s ease}
 .cc.all:hover span{transform:translateX(8px)}
 .ggrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
-.gc{display:block;background:#fff;border-radius:20px;padding:22px;height:100%;transition:transform .35s ease,box-shadow .35s ease}
+.gc{display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:22px;height:100%;transition:transform .35s ease,box-shadow .35s ease}
 .gc small{display:block;font-size:var(--t4);font-weight:700;color:var(--blue);margin-bottom:6px}
 .gc b{display:block;font-weight:800;letter-spacing:-.02em;line-height:1.45}
 .gc p{color:#6B7684;line-height:1.6;margin:8px 0 14px}
-.gc span{font-size:var(--t4);font-weight:700;color:var(--blue)}
+.gc span{margin-top:auto;align-self:flex-end;font-size:var(--t4);font-weight:700;color:var(--blue);transition:transform .3s ease}
+.gc:hover span{transform:translateX(4px)}
 .gc:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(25,31,40,.12)}
 
 @media (min-width:900px){

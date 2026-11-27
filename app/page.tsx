@@ -182,7 +182,6 @@ export default function Home() {
                 </div>
               </Reveal>
             </div>
-            <Link href="/guide/process" className="more">매입 절차 자세히 보기 →</Link>
           </div>
         </section>
 
@@ -236,7 +235,6 @@ export default function Home() {
                 );
               })}
             </div>
-            <Link href="/guide/sell-methods" className="more">가이드에서 자세히 보기 →</Link>
           </div>
         </section>
 

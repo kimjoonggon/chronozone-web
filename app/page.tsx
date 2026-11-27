@@ -204,7 +204,7 @@ export default function Home() {
             <div className="bento">
               <Reveal delay={100}><div className="bx w"><small>어디서든</small><div><b>전국 어디든<br />출장 또는 택배로</b><p>계신 곳으로 감정사가 찾아가고, 멀면 택배로도 가능해요</p><div className="pl"><span>전국 출장</span><span>택배 매입</span><span>당일 지급</span></div></div></div></Reveal>
               <Reveal delay={200}><div className="bx"><small>비용</small><div><b>견적 무료</b><p>안 팔아도 괜찮아요</p></div></div></Reveal>
-              <Reveal delay={300}><div className="bx"><small>준비물</small><div><b>신분증만</b><p>서류는 이것만 있으면 돼요</p></div></div></Reveal>
+              <Reveal delay={300}><div className="bx"><small>준비물</small><div><b>신분증만</b><p>다른 서류는 없어요</p></div></div></Reveal>
             </div>
           </div>
         </section>

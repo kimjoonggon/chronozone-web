@@ -124,7 +124,7 @@ export default function Home() {
         <section className="white tall">
           <div className="wrap">
             <Reveal><div className="kick">브랜드별 시세 안내</div></Reveal>
-            <Reveal delay={100}><h2>어떤 시계든<br />일단 물어보세요</h2></Reveal>
+            <Reveal delay={100}><h2>어떤 시계든 <br />일단 물어보세요</h2></Reveal>
             <Reveal delay={150}><p className="body">롤렉스부터 파텍필립까지, 브랜드와 모델을 가리지 않고 시세를 안내해요. 보증서와 박스가 없어도, 상태가 아쉬워도 괜찮아요.</p></Reveal>
             <div className="bgrid">
               {BRAND_CARDS.map((c, i) => {
@@ -150,7 +150,7 @@ export default function Home() {
         <section className="gray tall">
           <div className="wrap">
             <Reveal><div className="kick">진행 절차</div></Reveal>
-            <Reveal delay={150}><h2>사진 2~3장이면<br />시작할 수 있어요</h2></Reveal>
+            <Reveal delay={150}><h2>사진 2~3장이면 <br />시작할 수 있어요</h2></Reveal>
             <div className="pcs">
               <Reveal delay={150}>
                 <div className="pc">
@@ -188,7 +188,7 @@ export default function Home() {
         <section className="white tall">
           <div className="wrap">
             <Reveal><div className="kick">이용 안내</div></Reveal>
-            <Reveal delay={100}><h2>부담 없이<br />판매할 수 있어요</h2></Reveal>
+            <Reveal delay={100}><h2>부담 없이 <br />판매할 수 있어요</h2></Reveal>
             <Reveal delay={150}>
               <p className="body">시세만 물어보는 분들도 많아요. 사진 견적은 무료이고, 안내드린 금액이 마음에 들지 않으면 그냥 마치셔도 괜찮아요. 다른 업체와 비교해 본 뒤에 정하셔도 돼요.</p>
             </Reveal>
@@ -215,7 +215,7 @@ export default function Home() {
         <section className="white tall">
           <div className="wrap">
             <Reveal><div className="kick">판매 방법 비교</div></Reveal>
-            <Reveal delay={100}><h2>어떻게 파는 게<br />나에게 맞을까요?</h2></Reveal>
+            <Reveal delay={100}><h2>어떻게 파는 게 <br />나에게 맞을까요?</h2></Reveal>
             <Reveal delay={150}><p className="body">시계를 정리하는 방법은 크게 세 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p></Reveal>
             <div className="cmp4">
               {SELL_METHODS.filter((m) => m.title !== '전문 매장 거래').map((m, i) => {
@@ -240,7 +240,7 @@ export default function Home() {
         <section className="dk tall">
           <div className="wrap">
             <Reveal><div className="kick lt">전국 출장 매입</div></Reveal>
-            <Reveal delay={100}><h2>계신 곳으로<br />감정사가 찾아가요</h2></Reveal>
+            <Reveal delay={100}><h2>계신 곳으로 <br />감정사가 찾아가요</h2></Reveal>
             <Reveal delay={150}>
               <p className="body">먼저 사진으로 1차 견적을 받아보시고, 금액이 맞거나 다른 곳과 비교해 보신 뒤에 일정을 조율하면 돼요. 원하시는 장소에서 감정사와 만나 시계를 확인하고, 당일 현금 지급이나 즉시 이체로 마무리해요. 신분증만 준비하세요.</p>
             </Reveal>
@@ -264,7 +264,7 @@ export default function Home() {
         <section className="white tall">
           <div className="wrap">
             <Reveal><div className="kick">상태별 매입</div></Reveal>
-            <Reveal delay={100}><h2>이런 상태여도<br />매입 문의해 보세요</h2></Reveal>
+            <Reveal delay={100}><h2>이런 상태여도 <br />매입 문의해 보세요</h2></Reveal>
             <Reveal delay={150}><p className="body">보증서나 박스가 없어도, 스크래치가 있거나 멈춰 있어도 일단 물어보세요. 상태를 있는 그대로 확인하고 안내해 드려요.</p></Reveal>
             <div className="cgrid">
               {CONDITIONS.map((c, i) => (
@@ -288,7 +288,7 @@ export default function Home() {
         <section className="gray tall">
           <div className="wrap">
             <Reveal><div className="kick">시장 이야기</div></Reveal>
-            <Reveal delay={100}><h2>지금 팔까,<br />더 기다릴까</h2></Reveal>
+            <Reveal delay={100}><h2>지금 팔까, <br />더 기다릴까</h2></Reveal>
             <Reveal delay={150}>
               <p className="body mk">요즘은 경기 불안과 환율 부담 때문에 중고 시계 시장도 예전 같지 않다는 이야기가 많아요. 앞으로 어떻게 될지는 누구도 장담할 수 없어서, 팔 마음이 조금이라도 있다면 먼저 지금 시세부터 확인해 보는 분이 늘고 있어요.</p>
             </Reveal>

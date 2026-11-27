@@ -23,7 +23,7 @@ b,strong{font-weight:800}
 .pair{display:flex;gap:8px}
 
 /* 헤더 */
-.hd{position:absolute;left:0;right:0;top:0;height:52px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:20}
+.hd{position:absolute;left:0;right:0;top:0;height:44px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:20}
 .hd-dark{color:#fff}
 .logo{font-size:var(--t3);font-weight:800;letter-spacing:.04em}
 .menu,.hd-btns{display:none}
@@ -45,7 +45,7 @@ b,strong{font-weight:800}
 .top>*{position:relative;z-index:2}
 .top .pad{padding:0 22px;margin-top:96px}
 .top.sub .pad{margin-top:146px}
-.crumb{position:absolute;top:64px;left:0;right:0;padding:0 22px;font-size:var(--t4);color:#9AA3B2}
+.crumb{position:absolute;top:56px;left:0;right:0;padding:0 22px;font-size:var(--t4);color:#9AA3B2}
 .crumb a:hover{color:#fff}
 .eyebrow{font-size:var(--t4);font-weight:700;color:var(--cy);letter-spacing:.02em}
 .top h1{font-size:var(--t1);line-height:1.28;font-weight:800;letter-spacing:-.04em;margin:20px 0 24px;text-wrap:balance}

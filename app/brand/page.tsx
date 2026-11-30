@@ -23,7 +23,7 @@ export default function BrandIndex() {
           <p className="body">브랜드와 모델, 레퍼런스 번호를 알면 더 빨라요. 모르셔도 사진 2~3장이면 확인해 드려요.</p>
           <div className="bl">
             {BRANDS.map((b) => (
-              <Link key={b.slug} href={`/brand/${b.slug}`} aria-label={`${b.name} 시세 보기`} style={{ ['--bg' as string]: `url(${b.hero})`, ['--bp' as string]: b.pos ?? 'center' }}>
+              <Link key={b.slug} href={`/brand/${b.slug}`} aria-label={`${b.name} 시세 보기`} style={{ ['--bg' as string]: `url(/images/brand/card/${b.slug}.jpg)`, ['--bp' as string]: 'center' }}>
                 <img src={`/logos/mark/${b.slug}.png`} alt={b.name} loading="lazy" />
                 <span>시세 보기 ›</span>
               </Link>

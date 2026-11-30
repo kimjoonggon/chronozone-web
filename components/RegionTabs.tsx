@@ -17,7 +17,7 @@ export default function RegionTabs() {
         const list = REGIONS.filter((r) => r.group === g);
         return (
           <div key={g} hidden={on !== g}>
-            <div className="rgt"><b>{g === '광역시' ? '광역시' : g === '기타' ? '강원, 충청, 전라, 경상, 제주' : `${g} 지역`}</b><span>{list.length}곳</span></div>
+            <div className="rgt"><b>{g === '광역시' ? '광역시' : g === '기타' ? '강원, 충청, 전라, 경상, 제주' : `${g} 지역`}</b></div>
             <div className="rg">
               {list.map((r) => <Link key={r.slug} href={`/region/${r.slug}`}>{r.name}</Link>)}
             </div>

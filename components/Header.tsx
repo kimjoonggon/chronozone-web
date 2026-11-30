@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { NAV } from '@/lib/site';
-import { ContactPair } from './ContactButtons';
 import MobileMenu from './MobileMenu';
 
 export default function Header({ dark = true }: { dark?: boolean }) {
@@ -10,7 +9,6 @@ export default function Header({ dark = true }: { dark?: boolean }) {
       <nav className="menu" aria-label="주요 메뉴">
         {NAV.map((n) => <Link key={n.href} href={n.href}>{n.label}</Link>)}
       </nav>
-      <ContactPair className="hd-btns" />
       <MobileMenu />
     </header>
   );

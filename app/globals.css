@@ -518,3 +518,6 @@ main.white{counter-reset:sec;overflow-x:clip;padding-bottom:0}
 .cmp4.sub{margin:20px 0 0}
 .cmp4.sub .sm b{font-size:22px}
 @media (min-width:900px){.cmp4.sub{grid-template-columns:repeat(3,1fr);gap:16px}.cmp4.sub .sm b{font-size:24px}}
+
+/* 상단 헤더에는 연락 버튼을 두지 않아요 (우측 하단 고정 버튼 하나만) */
+.hd-btns{display:none!important}

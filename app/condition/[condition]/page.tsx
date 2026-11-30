@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
@@ -44,6 +45,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ cond
       <main className="white">
         <div className="wrap two">
           <article>
+<Sections>
             <div className="sum"><small>핵심 요약</small><p>{c.name}도 매입 문의가 가능해요. 있는 그대로의 상태를 알려주시면 대략적인 시세를 먼저 안내하고, 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 전국 출장 매입이 가능하고 준비물은 신분증 하나예요.</p></div>
 
             <h2>이런 고민, 많이 하세요</h2>
@@ -85,6 +87,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ cond
             <div className="chips" style={{ marginTop: 0 }}>
               {BRANDS.slice(0, 8).map((b, i) => <Link key={b.slug} href={`/brand/${b.slug}`} className={i === 0 ? 'on' : ''}>{b.name}</Link>)}
             </div>
+</Sections>
           </article>
           <QuoteBox title="내 시계, 얼마 받을까?" />
         </div>

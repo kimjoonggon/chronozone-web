@@ -494,3 +494,21 @@ ul.bl li:before{content:'';position:absolute;left:4px;top:1.15em;width:8px;heigh
   .s4 .step{min-height:0}
   .warn{padding:28px;border-radius:24px}
 }
+
+/* 섹션 구분: 배경 교차 + 번호 라벨 */
+main.white{counter-reset:sec;overflow-x:clip;padding-bottom:0}
+.sec{position:relative;padding:44px 0}
+.sec.first{padding-top:0}
+.sec.alt{background:var(--g1);box-shadow:0 0 0 100vmax var(--g1);clip-path:inset(0 -100vmax)}
+.sec.lb:before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font-size:var(--t4);font-weight:800;color:var(--blue);letter-spacing:.04em;margin-bottom:10px}
+.sec>:is(h2,div):nth-child(1){margin-top:0!important}
+.sec.lb>h2:first-of-type,.sec.lb>div[style]:first-of-type{margin-top:0!important}
+.sec.alt :is(.step,.cb,.mth>div,.info3>div,.tips>div,.col,.facts>div,.sum,details.faq,.chips a,.warn,.mrow img){background:#fff}
+.sec.alt details.faq{border-radius:14px;padding:0 18px;margin-bottom:8px;border:0}
+.sec.alt .warn{background:#FFF4F2}
+.side{background:#fff;box-shadow:0 10px 36px rgba(25,31,40,.10)}
+.side .tel{background:var(--g1)}
+@media (min-width:900px){
+  .sec{padding:72px 0}
+  .sec.first{padding-top:0}
+}

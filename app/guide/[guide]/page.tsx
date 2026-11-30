@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
@@ -39,6 +40,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
       <main className="white">
         <div className="wrap two">
           <article>
+<Sections>
             <div className="sum"><small>핵심 요약</small><p>{g.summary}</p></div>
             {g.sections.map((s, i) => (
               <section key={s.h}>
@@ -75,6 +77,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
             {others.map((x) => (
               <Link key={x.slug} href={`/guide/${x.slug}`} className="row"><b>{x.title}</b><span><i>›</i></span></Link>
             ))}
+</Sections>
           </article>
           <QuoteBox title="내 시계, 얼마 받을까?" />
         </div>

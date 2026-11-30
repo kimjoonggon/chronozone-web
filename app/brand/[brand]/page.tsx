@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
@@ -56,6 +57,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
       <main className="white">
         <div className="wrap two">
           <article>
+<Sections>
             <img className="blogo" src={`/logos/${b.slug}.png`} alt={`${b.name} 로고`} height={28} />
 
             {/* 1. 브랜드 한눈에 */}
@@ -132,6 +134,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             <div className="chips" style={{ marginTop: 0 }}>
               {BRANDS.filter((x) => x.slug !== b.slug).map((x) => <Link key={x.slug} href={`/brand/${x.slug}`}>{x.name}</Link>)}
             </div>
+</Sections>
           </article>
           <QuoteBox title={`내 ${b.name}, 얼마 받을까?`} />
         </div>

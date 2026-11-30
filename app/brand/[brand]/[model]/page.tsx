@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
@@ -67,6 +68,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
       <main className="white">
         <div className="wrap two">
           <article>
+<Sections>
             <div className="sum"><small>핵심 요약</small><p>{t}{m.nick ? `(${m.nick})` : ''}도 매입 가능해요. 모델명이 보이게 사진 2~3장만 보내주시면 대략적인 시세를 바로 안내하고, 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 전국 출장 매입이 가능해요.</p></div>
 
             <h2>{m.name}, 이런 시계예요</h2>
@@ -113,6 +115,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
                 </div>
               </>
             )}
+</Sections>
           </article>
           <QuoteBox title={`이 ${m.name}, 얼마 받을까?`} />
         </div>

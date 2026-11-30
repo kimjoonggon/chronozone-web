@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import RegionTabs from '@/components/RegionTabs';
 import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
@@ -31,6 +32,7 @@ export default function RegionIndex() {
       <SubHero img="/images/list/list-region.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '지역' }]} eyebrow="지역별 매입" title="어디서든 당일 매입해요" />
       <main className="white">
         <div className="wrap">
+<Sections>
           <h2>우리 동네에서도 되나요?</h2>
           <p className="body ds"><span>네, 전국 어디든 가능해요. 가까운 곳은 직접 찾아가는 <b>출장 매입</b>, 멀다면 <b>택배 매입</b>으로 진행해요.</span><span>어느 쪽이든 사진 2~3장으로 먼저 시세를 안내해 드리고, 동의하시면 당일 지급해요. 목록에 없는 지역도 편하게 문의해 주세요.</span></p>
           <RegionTabs />
@@ -80,6 +82,7 @@ export default function RegionIndex() {
             <p>사진 2~3장이면 대략적인 시세를 10~30분 이내에 안내해 드려요. 24시간 상담 가능해요.</p>
             <ContactPair />
           </div>
+</Sections>
         </div>
       </main>
       <Footer />

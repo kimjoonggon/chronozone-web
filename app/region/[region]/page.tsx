@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
@@ -106,6 +107,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
       <main className="white">
         <div className="wrap two">
           <article>
+<Sections>
             <div className="sum">
               <small>핵심 요약</small>
               <p>{n}에서도 롤렉스와 명품시계 매입이 가능해요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 금액에 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 준비물은 신분증 하나예요.</p>
@@ -166,6 +168,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
                 </div>
               </>
             )}
+</Sections>
           </article>
           <QuoteBox title={`${n}에서 얼마 받을까?`} />
         </div>

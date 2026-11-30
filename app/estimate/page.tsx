@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
@@ -33,6 +34,7 @@ export default function EstimatePage() {
       <SubHero img="/images/list/list-estimate.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '무료 견적' }]} eyebrow="무료 견적" title="사진 2~3장이면 대략적인 시세를 알려드려요" />
       <main className="white">
         <div className="wrap">
+<Sections>
           <div className="sum"><small>핵심 요약</small><p>견적은 무료예요. 카톡이나 전화로 문의하고 사진 2~3장을 보내주시면 담당자가 1차 견적을 먼저 안내해요. 안내받은 금액이 맞거나 다른 곳과 비교해 보신 뒤에 일정을 조율하고, 안 파셔도 괜찮아요.</p></div>
 
           <div className="cta"><ContactPair kakaoLabel="카톡으로 견적 받기" telLabel="전화로 상담하기" /></div>
@@ -69,6 +71,7 @@ export default function EstimatePage() {
           <div className="chips" style={{ marginTop: 0 }}>
             {BRANDS.slice(0, 8).map((b, i) => <Link key={b.slug} href={`/brand/${b.slug}`} className={i === 0 ? 'on' : ''}>{b.name}</Link>)}
           </div>
+</Sections>
         </div>
       </main>
       <Footer />

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
+import Sections from '@/components/Sections';
 import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
 import Faq from '@/components/Faq';
@@ -21,6 +22,7 @@ export default function ConditionIndex() {
       <SubHero img="/images/list/list-condition.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '상태별' }]} eyebrow="상태별 매입" title="상태가 어떻든 일단 물어보세요" />
       <main className="white">
         <div className="wrap">
+<Sections>
           <h2>이런 시계도 팔 수 있을까요?</h2>
           <p className="body ds"><span>보증서가 없어서, 박스를 버려서, 스크래치가 있어서, 멈춰서 팔기를 망설이고 계신가요?</span><span>상태가 완벽하지 않은 시계도 매입 문의는 가능해요. 해당하는 항목을 눌러 자세한 내용을 확인해 보세요.</span></p>
           <div className="cbd">
@@ -59,6 +61,7 @@ export default function ConditionIndex() {
             <p>사진 2~3장이면 대략적인 시세를 바로 알려드려요. 24시간 상담 가능해요.</p>
             <ContactPair />
           </div>
+</Sections>
         </div>
       </main>
       <Footer />

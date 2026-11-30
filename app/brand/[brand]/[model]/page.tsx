@@ -34,6 +34,18 @@ const HERO: Record<string, { img: string; pos?: string }> = {
 export const dynamicParams = false;
 export function generateStaticParams() { return MODELS.map((m) => ({ brand: m.brand, model: m.slug })); }
 
+/** 모델마다 서로 다른 각도의 사진 2장만 보여줘요 (비슷한 각도 중복 방지) */
+const PHOTO_PICK: Record<string, number[]> = {
+  'santos-dumont-w2sa0034': [2, 3], 'santos-w2sa0009': [1, 3], 'santos-w2sa0030': [1, 2], 'santos-wssa0018': [1, 3], 'santos-wssa0039': [1, 3],
+  'tank-francaise-w51004q4': [2, 3], 'tank-must-wsta0136': [2, 3], 'j12-h0682': [2, 1], 'laureato-panda': [1, 3],
+  'classic-fusion-aerofusion-525-ox-0180-lr': [1, 3], 'portofino-iw356523': [2, 3], 'portugieser-42-iw501705': [2, 1], 'portugieser-chronograph-iw371624': [2, 3],
+  'seamaster-diver-300m-212-30-41-20-01-003': [1, 2], 'speedmaster-57-332-10-41-51-01-001': [2, 1], 'speedmaster-moonwatch-snoopy': [1, 2],
+  'nautilus-5711-1r': [1, 2], 'nautilus-5811-1g': [1, 2], 'nautilus-chronograph-5980-1r': [3, 2],
+  'datejust-126233': [1, 3], 'datejust-178384': [1, 3], 'daytona-126508': [1, 3], 'gmt-master-ii-126710blnr': [1, 2], 'sky-dweller-326238': [1, 2],
+  'submariner-126613lb': [2, 3], 'submariner-126613ln': [2, 3], 'yacht-master-226627': [2, 3], 'yacht-master-226658': [1, 2],
+  'overseas-4500v': [1, 3], 'el-primero-03-3300-3600': [1, 3],
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ brand: string; model: string }> }): Promise<Metadata> {
   const { brand, model } = await params;
   const b = brandBySlug(brand); const m = modelBy(brand, model); if (!b || !m) return {};
@@ -76,7 +88,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
             {st && <p className="body">{st.story}</p>}
             {m.specs.map(([k, v]) => <div key={k} className="row"><b>{k}</b><span>{v}</span></div>)}
             <div className="gal" style={{ marginTop: 28 }}>
-              {[1, 2, 3].map((n) => <img key={n} src={`/images/models/${b.slug}/${m.slug}/${n}.jpg`} alt={`${t} 실물 사진 ${n}`} width={300} height={300} loading="lazy" />)}
+              {(PHOTO_PICK[m.slug] ?? [1, 2]).map((n) => <img key={n} src={`/images/models/${b.slug}/${m.slug}/${n}.jpg`} alt={`${t} 실물 사진 ${n}`} width={600} height={750} loading="lazy" />)}
             </div>
 
             {st && (

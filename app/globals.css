@@ -94,8 +94,9 @@ a.row:hover b{color:var(--blue)}
 a.mrow:hover b{color:var(--blue)}
 
 /* 사진 갤러리 */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
-.gal img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--g2)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--g2)}
+@media (min-width:900px){.gal{gap:16px}.gal img{border-radius:22px}}
 
 /* 모델 페이지 2단 */
 .two{display:block}

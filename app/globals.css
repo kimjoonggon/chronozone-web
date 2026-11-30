@@ -40,7 +40,7 @@ b,strong{font-weight:800}
 
 /* 히어로 */
 .top{position:relative;overflow:hidden;background:var(--dark);color:#fff;height:440px}
-.top.sub{height:auto;min-height:330px;padding-bottom:64px}
+.top.sub{height:auto;min-height:400px;padding-bottom:64px}
 .top:before{content:'';position:absolute;inset:0;background:var(--img) var(--pos,center)/cover;filter:saturate(.9) contrast(1.05)}
 .top:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 78% 30%,rgba(43,75,255,.30),transparent 55%),linear-gradient(180deg,rgba(11,13,18,.50) 0%,rgba(11,13,18,.80) 62%,var(--dark) 100%)}
 .top>*{position:relative;z-index:2}
@@ -163,7 +163,7 @@ details.faq p{line-height:1.7;color:#4E5968;padding:0 0 16px}
   .fixed-contact{left:auto;right:30px;bottom:30px;flex-direction:column;background:none;box-shadow:none;padding:0;gap:10px}
   .fixed-contact .btn{width:132px;height:50px;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .fixed-contact .tel{background:#fff}
-  .top{height:700px}.top.sub{height:auto;min-height:380px;padding-bottom:96px}
+  .top{height:700px}.top.sub{height:auto;min-height:480px;padding-bottom:96px}
   .top:after{background:linear-gradient(90deg,rgba(11,13,18,.94) 0%,rgba(11,13,18,.80) 40%,rgba(11,13,18,.42) 75%,rgba(11,13,18,.62) 100%),radial-gradient(circle at 82% 35%,rgba(43,75,255,.30),transparent 50%)}
   .top .pad{max-width:1168px;margin:190px auto 0;padding:0 56px}
   .top.sub .pad{margin-top:150px}

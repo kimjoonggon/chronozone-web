@@ -23,13 +23,14 @@ b,strong{font-weight:800}
 .pair{display:flex;gap:8px}
 
 /* 헤더 */
-.hd{position:absolute;left:0;right:0;top:0;height:44px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:20}
+.hd{position:absolute;left:0;right:0;top:6px;height:44px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;z-index:20}
 .hd-dark{color:#fff}
 .logo{font-size:var(--t3);font-weight:800;letter-spacing:.04em}
 .menu,.hd-btns{display:none}
-.burger{width:20px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
+.top>.hd{position:absolute;z-index:20}
+.burger{z-index:31;width:20px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
 .burger i{position:absolute;left:0;right:0;top:3px;border-top:2px solid currentColor}
-.mm{position:fixed;inset:0;background:rgba(11,13,18,.96);z-index:30;padding:84px 28px;display:flex;flex-direction:column;gap:6px}
+.mm{position:fixed;inset:0;background:#0B0D12;z-index:30;padding:84px 28px;display:flex;flex-direction:column;gap:6px}
 .mm a{color:#fff;font-size:var(--t2);font-weight:800;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between}
 .mm span{color:#6B7684}
 
@@ -154,7 +155,7 @@ details.faq p{line-height:1.7;color:#4E5968;padding:0 0 16px}
 /* ===== PC ===== */
 @media (min-width:900px){
   body{padding-bottom:0}
-  .hd{height:76px;padding:0 max(56px,calc((100vw - 1168px)/2))}
+  .hd{top:0;height:76px;padding:0 max(56px,calc((100vw - 1168px)/2))}
   .logo{letter-spacing:.05em}
   .menu{display:flex;gap:32px;font-size:var(--t3);font-weight:700;color:#D5DAE3}
   .hd-btns{display:flex}.hd-btns .btn{width:128px;height:46px;border-radius:12px}

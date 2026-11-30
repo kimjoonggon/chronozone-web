@@ -22,12 +22,16 @@ export default function GuideIndex() {
         <div className="wrap">
           <h2>처음 파는 거라 막막하신가요?</h2>
           <p className="body">시세, 절차, 방법 비교, 정품 확인까지 시계를 팔기 전에 많이 궁금해하시는 점을 모았어요. 궁금한 글부터 읽어보세요.</p>
-          {GUIDES.map((g) => (
-            <Link key={g.slug} href={`/guide/${g.slug}`} className="mrow gl">
-              <div><small>{g.cat}</small><b>{g.title}</b></div>
-              <i>›</i>
-            </Link>
-          ))}
+          <div className="cbd">
+            {GUIDES.map((g, i) => (
+              <Link key={g.slug} href={`/guide/${g.slug}`} className="cb g">
+                <em>{String(i + 1).padStart(2, '0')} · {g.cat}</em>
+                <b>{g.title}</b>
+                <small>{g.lead}</small>
+                <span>읽어보기 ›</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </main>
       <Footer />

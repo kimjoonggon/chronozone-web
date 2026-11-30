@@ -71,7 +71,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             {s.story.map((t) => <p key={t} className="body">{t}</p>)}
             {s.fun && <p className="body">{s.fun}</p>}
             {lineup && (
-              <ol className="tl">
+              <ol className="tline">
                 {lineup.timeline.map(([y, t]) => <li key={y}><b>{y}</b><span>{t}</span></li>)}
               </ol>
             )}

@@ -1,15 +1,17 @@
 import { SELL_METHODS, DISPATCH } from '@/lib/common';
 
 export function SellMethods() {
+  const list = SELL_METHODS.filter((m) => m.title !== '전문 매장 거래');
   return (
     <>
-      <p className="body">시계를 정리하는 방법은 크게 네 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p>
-      <div className="cmp">
-        {SELL_METHODS.map((m) => (
-          <div key={m.title} className="cmp-c">
-            <b>{m.title}</b><small>{m.sub}</small>
-            <p><em>장점</em>{m.pro}</p>
-            <p><em>단점</em>{m.con}</p>
+      <p className="body">시계를 정리하는 방법은 크게 세 가지예요. 어느 쪽이 정답이라기보다 시간, 안전, 금액 중 무엇을 더 중요하게 보느냐에 따라 맞는 방법이 달라요.</p>
+      <div className="cmp4 sub">
+        {list.map((m, i) => (
+          <div key={m.title} className={`sm c${i + 1}`}>
+            <div className="sm-h"><span className="sm-n">0{i + 1}</span><small>{m.sub}</small></div>
+            <b>{m.title}</b>
+            <div className="sm-r pro"><em>장점</em><p>{m.pro}</p></div>
+            <div className="sm-r con"><em>단점</em><p>{m.con}</p></div>
           </div>
         ))}
       </div>

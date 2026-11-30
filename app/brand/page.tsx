@@ -5,7 +5,6 @@ import Footer from '@/components/Footer';
 import { FixedContact } from '@/components/ContactButtons';
 import JsonLd from '@/components/JsonLd';
 import { BRANDS } from '@/lib/brands';
-import { modelsOf } from '@/lib/models';
 import { breadcrumbLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -22,16 +21,14 @@ export default function BrandIndex() {
       <main className="white">
         <div className="wrap">
           <p className="body">브랜드와 모델, 레퍼런스 번호를 알면 더 빨라요. 모르셔도 사진 2~3장이면 확인해 드려요.</p>
-          {BRANDS.map((b) => {
-            const n = modelsOf(b.slug).length;
-            return (
-              <Link key={b.slug} href={`/brand/${b.slug}`} className="row">
-                <img className="rlogo" src={`/logos/${b.slug}.png`} alt="" height={22} loading="lazy" />
-                <b>{b.name}</b>
-                <span>{n > 0 ? `모델 ${n}개` : '시세 문의'}<i>›</i></span>
+          <div className="bl">
+            {BRANDS.map((b) => (
+              <Link key={b.slug} href={`/brand/${b.slug}`} aria-label={`${b.name} 시세 보기`}>
+                <img src={`/logos/${b.slug}-w.png`} alt={b.name} loading="lazy" />
+                <span>{b.name} ›</span>
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </main>
       <Footer />

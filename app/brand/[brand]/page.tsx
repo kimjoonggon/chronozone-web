@@ -6,15 +6,22 @@ import Footer from '@/components/Footer';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import QuoteBox from '@/components/QuoteBox';
-import { SellMethods, Dispatch } from '@/components/SellMethods';
 import { FixedContact } from '@/components/ContactButtons';
 import { BRANDS, brandBySlug } from '@/lib/brands';
 import { BRAND_STORIES } from '@/lib/brandStories';
 import { modelsOf, modelTitle } from '@/lib/models';
-import { marketOf, WAIT_TEXT } from '@/lib/common';
-import { pick, josa } from '@/lib/regionContent';
+import { BRAND_LINEUP } from '@/lib/brandLineup';
+import { SITE } from '@/lib/site';
+import { josa } from '@/lib/regionContent';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
 import { brandTitle } from '@/lib/titles';
+
+const RELATED = [
+  { slug: 'authenticity', label: '정품 확인' },
+  { slug: 'reference-serial', label: '레퍼런스와 시리얼' },
+  { slug: 'service-before-sell', label: '서비스센터와 판매' },
+  { slug: 'sell-now-or-wait', label: '지금 팔까 기다릴까' },
+];
 
 export const dynamicParams = false;
 export function generateStaticParams() { return BRANDS.map((b) => ({ brand: b.slug })); }
@@ -35,7 +42,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
   const b = brandBySlug(brand); if (!b) notFound();
   const s = BRAND_STORIES[b.slug];
   const models = modelsOf(b.slug);
-  const market = marketOf(b.slug);
+  const lineup = BRAND_LINEUP[b.slug];
   const faq = [
     { q: `${b.name} 시계, 보증서와 박스 없어도 매입되나요?`, a: '네, 가능해요. 보증서와 박스가 있으면 정품 확인이 수월하지만 시계만 있어도 매입해요. 일단 문의해 주세요.' },
     { q: `${b.name} 시계를 팔고 싶은데 어떻게 시작하나요?`, a: '정면, 측면, 뒷면 사진 2~3장을 카톡으로 보내주시면 담당자가 모델과 상태를 확인하고 대략적인 시세를 먼저 알려드려요.' },
@@ -50,12 +57,43 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
         <div className="wrap two">
           <article>
             <img className="blogo" src={`/logos/${b.slug}.png`} alt={`${b.name} 로고`} height={28} />
-            <div className="sum"><small>핵심 요약</small><p>{b.name} 시계도 매입 가능해요. 모델명이 보이게 사진 2~3장만 보내주시면 대략적인 시세를 바로 안내하고, 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 전국 출장 매입이 가능하고 준비물은 신분증 하나예요.</p></div>
 
+            {/* 1. 브랜드 한눈에 */}
+            <div className="sum"><small>{b.name} 한눈에</small><p>{b.name} 시계도 매입 가능해요. 모델명이 보이게 사진 2~3장만 보내주시면 대략적인 시세를 바로 안내해요. 준비물은 신분증 하나예요.</p></div>
+            {lineup && (
+              <dl className="facts">
+                {lineup.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+            )}
+
+            {/* 2. 브랜드 이야기와 연혁 */}
             <h2>{b.name}{josa(b.name, '은는')} 이런 브랜드예요</h2>
             {s.story.map((t) => <p key={t} className="body">{t}</p>)}
             {s.fun && <p className="body">{s.fun}</p>}
+            {lineup && (
+              <ol className="tl">
+                {lineup.timeline.map(([y, t]) => <li key={y}><b>{y}</b><span>{t}</span></li>)}
+              </ol>
+            )}
 
+            {/* 3. 컬렉션 전체 라인업 */}
+            {lineup && (
+              <>
+                <h2 style={{ marginTop: 40 }}>{b.name} 컬렉션</h2>
+                <p className="body">{b.name}의 대표 라인이에요. 어떤 모델이든 사진만 보내주시면 시세를 안내해요.</p>
+                <div className="colls">
+                  {lineup.collections.map((c) => {
+                    const m = c.model ? models.find((x) => x.slug.startsWith(c.model!)) : undefined;
+                    const inner = (<><b>{c.name}</b><p>{c.desc}</p><span>{m ? '모델 보기 ›' : '시세 문의 ›'}</span></>);
+                    return m
+                      ? <Link key={c.name} href={`/brand/${b.slug}/${m.slug}`} className="col">{inner}</Link>
+                      : <a key={c.name} href={SITE.kakao} target="_blank" rel="noopener" className="col">{inner}</a>;
+                  })}
+                </div>
+              </>
+            )}
+
+            {/* 4. 인기 모델 */}
             <h2 style={{ marginTop: 40 }}>{b.name} 인기 모델</h2>
             {models.length > 0 ? (
               <>
@@ -72,25 +110,23 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
               <p className="body">{b.popular.length > 0 ? `${b.popular.join(', ')} 같은 모델이 많이 찾는 모델이에요.` : '모델명을 알려주시면 확인해 드려요.'} 모델명이나 레퍼런스 번호를 모르셔도 괜찮아요.</p>
             )}
 
-            <h2 style={{ marginTop: 40 }}>{b.name}, 다른 브랜드와 비교하면</h2>
+            {/* 5. 매입 포인트와 시장 */}
+            <h2 style={{ marginTop: 40 }}>{b.name} 매입 포인트</h2>
+            <p className="body">{b.name} 시계를 볼 때 시세에 영향을 주는 부분이에요.</p>
+            <ul className="chk">{b.check.map((c) => <li key={c}>{c}</li>)}</ul>
+            <p className="body">{s.mood}</p>
             <p className="body">{s.vs}</p>
             <div className="chips" style={{ marginTop: 0 }}>
               {s.vsWith.map((v) => <Link key={v.slug} href={`/brand/${v.slug}`}>{v.label} 보기</Link>)}
             </div>
 
-            <h2 style={{ marginTop: 40 }}>요즘 중고 시장에서 {b.name}{josa(b.name, '은는')}</h2>
-            {market.map((p) => <p key={p} className="body">{p}</p>)}
-            <p className="body">{s.mood}</p>
-            <p className="body">{pick(WAIT_TEXT, b.slug)}</p>
-
-            <h2 style={{ marginTop: 40 }}>시계를 정리하는 방법, 어떤 게 맞을까요?</h2>
-            <SellMethods />
-
-            <h2 style={{ marginTop: 40 }}>전국 당일 출장 매입으로 진행해요</h2>
-            <Dispatch />
-            <p className="body">지역별 안내는 <Link href="/region" className="inl">전국 지역 매입 페이지</Link>에서 확인할 수 있어요.</p>
-
+            {/* 6. FAQ, 관련 가이드, 다른 브랜드 */}
             <div style={{ marginTop: 40 }}><Faq items={faq} title={`${b.name} 매입 자주 묻는 질문`} /></div>
+
+            <h2 style={{ marginTop: 40 }}>함께 보면 좋은 가이드</h2>
+            <div className="chips" style={{ marginTop: 0 }}>
+              {RELATED.map((g) => <Link key={g.slug} href={`/guide/${g.slug}`}>{g.label}</Link>)}
+            </div>
 
             <h2 style={{ marginTop: 40 }}>다른 브랜드</h2>
             <div className="chips" style={{ marginTop: 0 }}>

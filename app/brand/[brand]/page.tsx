@@ -12,6 +12,7 @@ import { BRANDS, brandBySlug } from '@/lib/brands';
 import { BRAND_STORIES } from '@/lib/brandStories';
 import { modelsOf, modelTitle } from '@/lib/models';
 import { BRAND_LINEUP } from '@/lib/brandLineup';
+import { BRAND_POPULAR } from '@/lib/brandPopular';
 import { SITE } from '@/lib/site';
 import { josa } from '@/lib/regionContent';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
@@ -99,7 +100,8 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             <h2 style={{ marginTop: 40 }}>{b.name} 인기 모델</h2>
             {models.length > 0 ? (
               <>
-                <p className="body">많은 분들이 찾는 {b.name} 모델이에요. 모델을 누르면 이야기와 비교 내용을 볼 수 있어요.</p>
+                {(BRAND_POPULAR[b.slug] ?? []).map((t) => <p key={t} className="body">{t}</p>)}
+                <p className="body">아래 모델을 누르면 이야기와 비교 내용을 볼 수 있어요.</p>
                 {models.map((m) => (
                   <Link key={m.slug} href={`/brand/${b.slug}/${m.slug}`} className="mrow">
                     <img src={`/images/models/${b.slug}/${m.slug}/1.jpg`} alt={`${b.name} ${modelTitle(m)}${m.nick ? ' ' + m.nick : ''}`} width={72} height={72} loading="lazy" />
@@ -109,7 +111,10 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                 ))}
               </>
             ) : (
-              <p className="body">{b.popular.length > 0 ? `${b.popular.join(', ')} 같은 모델이 많이 찾는 모델이에요.` : '모델명을 알려주시면 확인해 드려요.'} 모델명이나 레퍼런스 번호를 모르셔도 괜찮아요.</p>
+              <>
+                {(BRAND_POPULAR[b.slug] ?? []).map((t) => <p key={t} className="body">{t}</p>)}
+                <p className="body">모델명이나 레퍼런스 번호를 모르셔도 괜찮아요. 사진을 보내주시면 담당자가 모델부터 확인해 드려요.</p>
+              </>
             )}
 
             {/* 5. 매입 포인트와 시장 */}

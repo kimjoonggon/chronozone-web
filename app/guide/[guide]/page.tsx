@@ -10,7 +10,7 @@ import QuoteBox from '@/components/QuoteBox';
 import { SellMethods, Dispatch } from '@/components/SellMethods';
 import { FixedContact } from '@/components/ContactButtons';
 import { GUIDES, guideBySlug } from '@/lib/guides';
-import { marketOf } from '@/lib/common';
+import { GUIDE_DECISION } from '@/lib/contentDecision';
 import { SITE } from '@/lib/site';
 import { breadcrumbLd, faqLd, abs } from '@/lib/seo';
 
@@ -95,15 +95,11 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
                 {s.list && <ul className="bl">{s.list.map((t) => <li key={t}>{t}</li>)}</ul>}
               </section>
             ))}
-            {g.market && (
-              <section>
-                <h2 style={{ marginTop: 40 }}>요즘 중고 시장 분위기는요</h2>
-                {marketOf(g.slug).map((t) => <p key={t} className="body">{t}</p>)}
-              </section>
-            )}
+            <h2 style={{ marginTop: 40 }}>{GUIDE_DECISION[g.slug][0]}</h2>
+            <p className="body">{GUIDE_DECISION[g.slug][1]}</p>
             {g.methods && (
               <section>
-                <h2 style={{ marginTop: 40 }}>네 가지 방법을 비교해 보세요</h2>
+                <h2 style={{ marginTop: 40 }}>세 가지 방법을 비교해 보세요</h2>
                 <SellMethods />
               </section>
             )}

@@ -11,8 +11,7 @@ import { SellMethods, Dispatch } from '@/components/SellMethods';
 import { FixedContact } from '@/components/ContactButtons';
 import { CONDITIONS, conditionBySlug } from '@/lib/conditions';
 import { BRANDS } from '@/lib/brands';
-import { marketOf, WAIT_TEXT } from '@/lib/common';
-import { pick } from '@/lib/regionContent';
+import { CONDITION_DECISION } from '@/lib/contentDecision';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
 
 export const dynamicParams = false;
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ condition
   const c = conditionBySlug(condition); if (!c) return {};
   return {
     title: c.title,
-    description: `${c.name}도 매입 문의가 가능해요. 자주 묻는 질문과 요즘 중고 시장 분위기, 시계를 정리하는 방법별 장단점을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입.`,
+    description: `${c.name}도 매입 문의가 가능해요. 상태별 확인 방법과 사진 준비, 매입 견적을 비교할 때 필요한 기준을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입.`,
     alternates: { canonical: `/condition/${c.slug}` },
   };
 }
@@ -31,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ condition
 export default async function ConditionPage({ params }: { params: Promise<{ condition: string }> }) {
   const { condition } = await params;
   const c = conditionBySlug(condition); if (!c) notFound();
-  const market = marketOf(c.slug, 1);
+  const decision = CONDITION_DECISION[c.slug];
   const faq = [
     ...c.qa,
     { q: '출장 매입도 되나요?', a: '네, 전국 출장 매입이 가능해요. 시간이 맞지 않으면 택배 매입으로도 진행할 수 있어요.' },
@@ -59,9 +58,8 @@ export default async function ConditionPage({ params }: { params: Promise<{ cond
               <div key={x.q}><h3>{x.q}</h3><p className="body">{x.a}</p></div>
             ))}
 
-            <h2 style={{ marginTop: 40 }}>요즘 중고 시장 분위기, 이런 상황이에요</h2>
-            {market.map((p) => <p key={p} className="body">{p}</p>)}
-            <p className="body">{pick(WAIT_TEXT, c.slug)}</p>
+            <h2 style={{ marginTop: 40 }}>{decision[0]}</h2>
+            <p className="body">{decision[1]}</p>
 
             <h2 style={{ marginTop: 40 }}>시계를 정리하는 방법, 어떤 게 맞을까요?</h2>
             <SellMethods />

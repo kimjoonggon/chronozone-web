@@ -17,6 +17,7 @@ import { SITE } from '@/lib/site';
 import { josa } from '@/lib/regionContent';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
 import { brandTitle } from '@/lib/titles';
+import { BRAND_DECISION } from '@/lib/contentDecision';
 
 const RELATED = [
   { slug: 'authenticity', label: '정품 확인' },
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const b = brandBySlug(brand); if (!b) return {};
   return {
     title: brandTitle(b.name, b.slug),
-    description: `${b.name} 브랜드 이야기와 인기 모델, 요즘 중고 시장 분위기, 시계를 정리하는 방법별 장단점을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입, 보증서와 박스 없어도 문의 가능.`,
+    description: `${b.name} 브랜드별 컬렉션과 모델 구분, 매입 견적을 비교할 때 확인할 조건을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입, 보증서와 박스 없어도 문의 가능.`,
     alternates: { canonical: `/brand/${b.slug}` },
     openGraph: { images: [b.hero] },
   };
@@ -62,7 +63,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             <img className="blogo" src={`/logos/${b.slug}.png`} alt={`${b.name} 로고`} height={28} />
 
             {/* 1. 브랜드 한눈에 */}
-            <div className="sum"><small>{b.name} 한눈에</small><p>{b.name} 시계도 매입 가능해요. 모델명이 보이게 사진 2~3장만 보내주시면 대략적인 시세를 바로 안내해요. 준비물은 신분증 하나예요.</p></div>
+            <div className="sum"><small>{b.name} 한눈에</small><p>{b.name} 매입 견적은 모델 번호, 소재, 상태, 구성품에 따라 달라져요. 모델명이 보이는 사진 2~3장으로 먼저 예상 견적을 확인하고 실물 확인 후 최종 조건을 비교해 보세요.</p></div>
             {lineup && (
               <dl className="facts">
                 {lineup.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
@@ -121,7 +122,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
             <h2 style={{ marginTop: 40 }}>{b.name} 매입 포인트</h2>
             <p className="body">{b.name} 시계를 볼 때 시세에 영향을 주는 부분이에요.</p>
             <ul className="chk">{b.check.map((c) => <li key={c}>{c}</li>)}</ul>
-            <p className="body">{s.mood}</p>
+            <p className="body">{BRAND_DECISION[b.slug]}</p>
             <p className="body">{s.vs}</p>
             <div className="chips" style={{ marginTop: 0 }}>
               {s.vsWith.map((v) => <Link key={v.slug} href={`/brand/${v.slug}`}>{v.label} 보기</Link>)}

@@ -14,8 +14,8 @@ import { breadcrumbLd, faqLd } from '@/lib/seo';
 import { SellMethods, Dispatch } from '@/components/SellMethods';
 import { MODEL_STORIES } from '@/lib/modelStories';
 import { BRAND_STORIES } from '@/lib/brandStories';
-import { marketOf, WAIT_TEXT } from '@/lib/common';
-import { pick, josa } from '@/lib/regionContent';
+import { MODEL_DECISION } from '@/lib/contentDecision';
+import { josa } from '@/lib/regionContent';
 import { modelTitleSeo } from '@/lib/titles';
 
 /** 모델 전용 분위기 사진이 있으면 브랜드 사진 대신 사용 */
@@ -101,7 +101,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
   const others = [...sameFamily, ...siblings.slice(0, 6).filter((x) => !sameFamily.some((y) => y.slug === x.slug))];
   const st = MODEL_STORIES[m.slug];
   const bs = BRAND_STORIES[b.slug];
-  const market = marketOf(m.slug, 2);
+  const decision = MODEL_DECISION[m.slug];
   const faq = [
     { q: `${t}, 매입 가능한가요?`, a: '네, 가능해요. 보증서와 박스가 없어도, 스크래치가 있어도 일단 문의해 주세요. 사진 2~3장이면 대략적인 시세를 먼저 안내해 드려요.' },
     { q: `${m.name}${josa(m.name, '은는')} 구성품이 없어도 되나요?`, a: '네, 시계만 있어도 매입해요. 구성품이 있으면 정품 확인이 수월해서 더 좋지만, 없다고 해서 안 되는 건 아니에요.' },
@@ -118,7 +118,10 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
 <Sections>
             <div className="sum"><small>핵심 요약</small><p>{t}{m.nick ? `(${m.nick})` : ''}도 매입 가능해요. 모델명이 보이게 사진 2~3장만 보내주시면 대략적인 시세를 바로 안내하고, 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 전국 출장 매입이 가능해요.</p></div>
 
-            <h2>{m.name}, 이런 시계예요</h2>
+            <h2>{t} 매입 시 먼저 확인할 점</h2>
+            <p className="body">{decision[0]}</p>
+
+            <h2 style={{ marginTop: 40 }}>{m.name}, 이런 시계예요</h2>
             {m.intro.map((x) => <p key={x} className="body">{x}</p>)}
             {st && <p className="body">{st.story}</p>}
             {m.specs.map(([k, v]) => <div key={k} className="row"><b>{k}</b><span>{v}</span></div>)}
@@ -142,9 +145,9 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
             <p className="body">{bs.story[0]}</p>
             <p className="body"><Link href={`/brand/${b.slug}`} className="inl">{b.name} 브랜드 이야기와 인기 모델 더 보기</Link></p>
 
-            <h2 style={{ marginTop: 40 }}>요즘 중고 시장 분위기, 이런 상황이에요</h2>
-            {market.map((p) => <p key={p} className="body">{p}</p>)}
-            <p className="body">{pick(WAIT_TEXT, m.slug, 1)}</p>
+            <h2 style={{ marginTop: 40 }}>{m.name} 중고 시세와 실제 매입 견적 비교</h2>
+            <p className="body">{decision[1]}</p>
+            <p className="body">온라인 판매 희망 가격과 실제 매입 견적은 같지 않을 수 있어요. <Link href="/guide/estimate-vs-final" className="inl">예상 견적과 최종 금액의 차이</Link>를 확인하고 같은 조건으로 비교해 보세요.</p>
 
             <h2 style={{ marginTop: 40 }}>시계를 정리하는 방법, 어떤 게 맞을까요?</h2>
             <SellMethods />

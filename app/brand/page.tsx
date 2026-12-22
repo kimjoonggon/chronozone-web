@@ -22,7 +22,7 @@ export default function BrandIndex() {
       <main className="white">
         <div className="wrap">
 <Sections>
-          <p className="body">브랜드와 모델, 레퍼런스 번호를 알면 더 빨라요. 모르셔도 사진 2~3장이면 확인해 드려요.</p>
+          <p className="body">같은 브랜드라도 레퍼런스·소재·기능·다이얼이 다르면 매입 조건이 달라져요. 아래 브랜드에서 모델별 확인 포인트를 확인하고 정확한 번호와 상태가 같은 시계를 비교하세요. 번호를 모르시면 시계 사진으로 먼저 문의할 수 있어요.</p>
           <div className="blg">
             {BRANDS.map((b) => (
               <Link key={b.slug} href={`/brand/${b.slug}`} aria-label={`${b.name} 시세 보기`} style={{ ['--bg' as string]: `url(/images/brand/card/${b.slug}.jpg)`, ['--bp' as string]: 'center' }}>

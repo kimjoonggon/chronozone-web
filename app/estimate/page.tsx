@@ -7,7 +7,6 @@ import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
 import { Dispatch } from '@/components/SellMethods';
-import { marketOf } from '@/lib/common';
 import { BRANDS } from '@/lib/brands';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
 
@@ -27,7 +26,6 @@ const faq = [
 ];
 
 export default function EstimatePage() {
-  const market = marketOf('estimate');
   return (
     <>
       <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 견적', path: '/estimate' }]), faqLd(faq)]} />
@@ -58,8 +56,8 @@ export default function EstimatePage() {
           <h2 style={{ marginTop: 40 }}>안 팔아도 괜찮아요</h2>
           <p className="body">견적을 받았다고 꼭 파셔야 하는 건 아니에요. 금액이 마음에 안 들면 진행하지 않으셔도 되고, 시간이 필요하면 충분히 생각하셔도 돼요. 팔지 말지 고민 중이라면 지금 시세만 확인해 두는 것도 좋은 방법이에요.</p>
 
-          <h2 style={{ marginTop: 40 }}>요즘 중고 시장 분위기, 이런 상황이에요</h2>
-          {market.map((p) => <p key={p} className="body">{p}</p>)}
+          <h2 style={{ marginTop: 40 }}>무료 견적을 비교할 때 확인할 조건</h2>
+          <p className="body">견적을 비교할 때는 모델 번호, 구성품, 상태와 예상 금액을 기록해 주세요. 광고의 판매 희망 가격과 실제 매입 금액은 다를 수 있으며, 사진으로 안내한 금액은 실물 확인 후 달라질 수 있어요.</p>
 
           <h2 style={{ marginTop: 40 }}>전국 당일 출장 매입으로 진행해요</h2>
           <Dispatch />

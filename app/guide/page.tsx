@@ -23,7 +23,7 @@ export default function GuideIndex() {
         <div className="wrap">
 <Sections>
           <h2>처음 파는 거라 막막하신가요?</h2>
-          <p className="body">시세, 절차, 방법 비교, 정품 확인까지 시계를 팔기 전에 많이 궁금해하시는 점을 모았어요. 궁금한 글부터 읽어보세요.</p>
+          <p className="body">먼저 내 시계가 어떤 모델인지 확인한 뒤, 판매 방법과 예상 견적을 비교하세요. 택배나 출장으로 진행한다면 인수·최종 지급·반환 조건을 확인하고, 구성품이나 소유 관계가 애매할 때는 해당 가이드를 먼저 읽어보세요.</p>
           <div className="cbd">
             {GUIDES.map((g, i) => (
               <Link key={g.slug} href={`/guide/${g.slug}`} className="cb g">

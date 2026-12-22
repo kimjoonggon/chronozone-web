@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
@@ -13,8 +12,8 @@ import { REGIONS, regionBySlug } from '@/lib/regions';
 import { BRANDS } from '@/lib/brands';
 import { breadcrumbLd, faqLd } from '@/lib/seo';
 import { regionTitle } from '@/lib/titles';
-import { typeOf, whoText, meetText, popularFor, NOBOX, pick, hash, josa } from '@/lib/regionContent';
-import { marketOf, WAIT_TEXT } from '@/lib/common';
+import { popularFor, NOBOX, pick, hash, josa } from '@/lib/regionContent';
+import { REGION_DECISION } from '@/lib/contentDecision';
 import { SellMethods, Dispatch } from '@/components/SellMethods';
 
 const EXTRA_LINKS: Record<string, { href: string; label: string }[]> = {
@@ -66,46 +65,11 @@ export async function generateMetadata({ params }: { params: Promise<{ region: s
   const r = regionBySlug(region); if (!r) return {};
   return {
     title: regionTitle(r.name, r.slug),
-    description: `${r.name}에서 롤렉스와 명품시계를 팔 때 궁금한 점, 요즘 중고 시세 흐름, 진행 순서를 정리했어요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 당일 현금 지급 또는 즉시 이체가 가능해요.`,
+    description: `${r.name}에서 롤렉스와 명품시계를 팔 때 궁금한 점, 지역별 상담 위치와 매입 견적 비교, 진행 순서를 정리했어요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 당일 현금 지급 또는 즉시 이체가 가능해요.`,
     alternates: { canonical: `/region/${r.slug}` },
   };
 }
 
-
-const MODEL_PARAS: ((b: ReactNode, m: ReactNode, n: string) => ReactNode)[] = [
-  (b, m) => (<>
-    <p className="body">시계 이야기는 브랜드별로 정리해 두었어요. {b} 페이지에서 브랜드가 걸어온 길과 인기 모델을 볼 수 있어요.</p>
-    <p className="body">요즘 문의가 많은 모델은 {m} 같은 인기 모델이에요. 모델명을 몰라도 괜찮아요. 시계 앞면과 뒷면 사진이면 담당자가 모델부터 찾아드려요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">처음 시계를 팔아보시는 분들은 &quot;우리 시계가 어떤 모델인지도 잘 모르겠어요&quot;라고 하시는 경우가 많아요. 그럴 땐 {b} 브랜드 페이지에서 모델 사진을 먼저 둘러보셔도 좋아요.</p>
-    <p className="body">최근에는 {m} 같은 모델 문의가 특히 많았어요. 같은 모델이라도 연식과 상태에 따라 안내 금액이 달라서, 사진으로 확인한 뒤에 말씀드려요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">아버지가 쓰시던 시계, 선물로 받은 시계, 서랍에 오래 두었던 시계처럼 사연도 모델도 다양해요. 어떤 시계든 {b} 같은 브랜드별 안내를 보시면 대략적인 분위기를 아실 수 있어요.</p>
-    <p className="body">많이 찾는 모델로는 {m} 등이 있어요. 해당되지 않아도 문의는 얼마든지 가능해요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">브랜드마다 인기 있는 모델과 확인하는 포인트가 달라요. {b} 페이지에 모델별 이야기를 정리해 두었으니 궁금하신 브랜드부터 읽어보세요.</p>
-    <p className="body">문의가 자주 오는 모델을 꼽으면 {m} 정도예요. 이름이 같아도 소재와 다이얼에 따라 서로 다른 모델이라서, 정확한 안내는 사진을 본 뒤에 드릴 수 있어요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">모델명과 레퍼런스 번호를 알고 있으면 안내가 빨라지긴 해요. 하지만 모르셔도 걱정하지 마세요. 사진만 있으면 저희가 찾아드려요. 브랜드별 정리는 {b} 페이지에서 확인하실 수 있어요.</p>
-    <p className="body">예를 들어 {m} 같은 모델은 문의가 꾸준한 편이에요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">{b} 같은 브랜드는 모델 수가 많아서 처음엔 헷갈리기 쉬워요. 그래서 모델별로 이야기와 확인 포인트를 따로 적어두었어요.</p>
-    <p className="body">요즘 자주 들어오는 문의는 {m} 같은 모델이에요. 내 시계가 목록에 없더라도 사진 한 장이면 어떤 모델인지부터 알려드려요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">시계를 팔기 전에 내 시계가 어떤 모델인지 알아두면 마음이 한결 편해져요. {b} 브랜드 페이지에서 모델 사진과 설명을 보실 수 있어요.</p>
-    <p className="body">찾는 분이 많은 모델은 {m} 같은 모델이에요. 보증서와 박스 유무, 스크래치 같은 상태도 함께 알려주시면 더 구체적으로 안내해 드려요.</p>
-  </>),
-  (b, m) => (<>
-    <p className="body">{b} 외에도 다른 브랜드 시계도 모두 문의할 수 있어요. 브랜드별 페이지에는 이야기와 인기 모델, 상태 확인 포인트를 정리해 두었어요.</p>
-    <p className="body">최근 문의가 이어진 모델로는 {m} 등이 있어요. 한 모델이라도 구성에 따라 안내가 달라지니, 사진을 보내주시면 구체적으로 말씀드릴게요.</p>
-  </>),
-];
 
 export default async function RegionPage({ params }: { params: Promise<{ region: string }> }) {
   const { region } = await params;
@@ -114,7 +78,6 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   const brandLinks = (<>
     <Link href="/brand/rolex" className="inl">롤렉스</Link>, <Link href="/brand/omega" className="inl">오메가</Link>, <Link href="/brand/patek" className="inl">파텍필립</Link>
   </>);
-  const t = typeOf(r);
   const hero = heroOf(r.slug);
   const ancestors = regionAncestors(r);
   const parent = ancestors[ancestors.length - 1];
@@ -122,7 +85,6 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   const near = r.near.map((s) => regionBySlug(s)).filter((x): x is NonNullable<typeof x> => !!x);
   const extraLinks = (EXTRA_LINKS[r.slug] ?? []).filter((x) => ![...ancestors, ...children, ...near].some((a) => x.href === `/region/${a.slug}`));
   const path = `/region/${r.slug}`;
-  const market = marketOf(r.slug, 1);
   const popular = popularFor(r);
   const modelLinks = (<>{popular.map((p, i) => (<span key={p.slug}>{i > 0 && ', '}<Link href={`/brand/${p.brand}/${p.slug}`} className="inl">{p.label}</Link></span>))}</>);
   const faq = [
@@ -151,22 +113,21 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               <p>{n}에서도 롤렉스와 명품시계 매입이 가능해요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 금액에 동의하시면 당일 현금 지급 또는 즉시 이체로 진행해요. 준비물은 신분증 하나예요.</p>
             </div>
 
-            <h2>{n}에서 시계를 팔려는 분들, 이런 상황이 많아요</h2>
-            <p className="body">{r.a}</p>
-            <p className="body">{whoText(r, t)}</p>
-            <p className="body">{r.b}</p>
+            <h2>{n} 명품시계 출장 매입 문의 전 확인할 점</h2>
+            <p className="body">{REGION_DECISION[r.slug]}</p>
+            <p className="body">이 페이지는 지역별 출장·택배 상담 안내예요. 특정 지역에 별도 매장이 있다는 뜻은 아니며, 실제 방문 일정과 위치는 상담에서 확인해 주세요.</p>
 
             <h2 style={{ marginTop: 40 }}>팔기 전에 이런 점이 궁금하실 거예요</h2>
             <h3>보증서나 박스가 없어도 괜찮을까요?</h3>
             <p className="body">{pick(NOBOX, r.slug)}</p>
             <h3>지금 팔아야 할까요, 더 기다려야 할까요?</h3>
-            <p className="body">{pick(WAIT_TEXT, r.slug, 1)}</p>
+            <p className="body">판매 시점은 필요한 자금 일정과 현재 받을 수 있는 견적, 계속 보유할 이유를 함께 고려해 판단하세요.</p>
             <h3>{n}에서는 어떻게 만나서 진행하나요?</h3>
-            <p className="body">{meetText(r, t)}</p>
+            <p className="body">사진 견적을 받은 뒤 실제 장소와 시간, 감정 및 지급 방식을 공식 카카오톡이나 전화에서 협의하세요. 먼저 시계를 보내거나 이동하실 필요는 없어요.</p>
 
-            <h2 style={{ marginTop: 40 }}>요즘 중고 명품시계 시장, 이런 분위기예요</h2>
-            {market.map((p) => <p key={p} className="body">{p}</p>)}
-            {MODEL_PARAS[hash(r.slug) % MODEL_PARAS.length](brandLinks, modelLinks, n)}
+            <h2 style={{ marginTop: 40 }}>{n}에서 시계 시세와 매입 견적 비교하기</h2>
+            <p className="body">지역명 자체보다는 모델·레퍼런스·상태·구성품에 따라 시계 평가 조건이 달라져요. {brandLinks} 등 브랜드별 안내에서 어떤 정보를 준비할지 먼저 확인해 보세요.</p>
+            <p className="body">모델 안내 예시는 {modelLinks}예요. 내 시계와 같은 번호인지 확인하고 견적을 비교해 주세요.</p>
 
             <h2 style={{ marginTop: 40 }}>시계를 정리하는 방법, 어떤 게 맞을까요?</h2>
             <SellMethods />

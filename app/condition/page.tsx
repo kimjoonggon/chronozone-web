@@ -24,7 +24,7 @@ export default function ConditionIndex() {
         <div className="wrap">
 <Sections>
           <h2>이런 시계도 팔 수 있을까요?</h2>
-          <p className="body ds"><span>보증서가 없어서, 박스를 버려서, 스크래치가 있어서, 멈춰서 팔기를 망설이고 계신가요?</span><span>상태가 완벽하지 않은 시계도 매입 문의는 가능해요. 해당하는 항목을 눌러 자세한 내용을 확인해 보세요.</span></p>
+          <p className="body ds"><span>보증서가 없어서, 박스를 버려서, 스크래치가 있어서, 멈춰서 팔기를 망설이고 계신가요?</span><span>상태가 완벽하지 않은 시계도 문의할 수 있어요. 수리·폴리싱을 먼저 하기보다 현재 상태와 가지고 있는 구성품을 각각 기록해 주세요. 여러 상태가 겹친 경우 모두 알려주시면 비교하기 좋아요.</span></p>
           <div className="cbd">
             {CONDITIONS.map((c, i) => (
               <Link key={c.slug} href={`/condition/${c.slug}`} className="cb">

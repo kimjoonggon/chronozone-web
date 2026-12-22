@@ -34,7 +34,7 @@ export default function RegionIndex() {
         <div className="wrap">
 <Sections>
           <h2>우리 동네에서도 되나요?</h2>
-          <p className="body ds"><span>네, 전국 어디든 가능해요. 가까운 곳은 직접 찾아가는 <b>출장 매입</b>, 멀다면 <b>택배 매입</b>으로 진행해요.</span><span>어느 쪽이든 사진 2~3장으로 먼저 시세를 안내해 드리고, 동의하시면 당일 지급해요. 목록에 없는 지역도 편하게 문의해 주세요.</span></p>
+          <p className="body ds"><span>네, 전국 어디든 가능해요. 가까운 곳은 직접 찾아가는 <b>출장 매입</b>, 멀다면 <b>택배 매입</b>으로 진행해요.</span><span>먼저 사진 2~3장으로 예상 견적을 확인하고 실제 위치와 희망 시간, 출장 또는 택배 방법을 협의하세요. 지역 목록은 상담 안내이며 개별 매장 주소 목록이 아니에요. 목록에 없는 지역의 경우에도 일정 가능 여부를 문의할 수 있어요.</span></p>
           <RegionTabs />
           <noscript>
             <ul>{REGIONS.map((r) => <li key={r.slug}><a href={`/region/${r.slug}`}>{r.name}</a></li>)}</ul>

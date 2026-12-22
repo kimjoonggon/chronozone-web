@@ -298,7 +298,7 @@ export default function Home() {
             <Reveal><div className="kick">시장 이야기</div></Reveal>
             <Reveal delay={100}><h2>지금 팔까, <br />더 기다릴까</h2></Reveal>
             <Reveal delay={150}>
-              <Sentences className="body mk" text="요즘은 경기 불안과 환율 부담 때문에 중고 시계 시장도 예전 같지 않다는 이야기가 많아요. 앞으로 어떻게 될지는 누구도 장담할 수 없어서, 팔 마음이 조금이라도 있다면 먼저 지금 시세부터 확인해 보는 분이 늘고 있어요." />
+              <Sentences className="body mk" text="중고 명품시계 매입 금액은 브랜드와 모델 번호, 연식, 상태와 구성품에 따라 달라져요. 판매 희망 가격과 실제 매입 견적을 구분하고, 지금 필요한 자금과 계속 가지고 있을 이유를 함께 고려해 보세요." />
             </Reveal>
             <div className="ggrid">
               {guides.map((g, i) => (

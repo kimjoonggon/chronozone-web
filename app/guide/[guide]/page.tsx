@@ -14,6 +14,51 @@ import { marketOf } from '@/lib/common';
 import { SITE } from '@/lib/site';
 import { breadcrumbLd, faqLd, abs } from '@/lib/seo';
 
+const EXTRA_LINKS: Record<string, { href: string; label: string }[]> = {
+  "process": [
+    {
+      "href": "/guide/disagree",
+      "label": "최종 감정 금액이 맞지 않을 때"
+    },
+    {
+      "href": "/guide/inheritance-gift",
+      "label": "상속·선물로 받은 시계 판매 준비"
+    }
+  ],
+  "authenticity": [
+    {
+      "href": "/guide/inheritance-gift",
+      "label": "상속·선물 시계의 출처 확인"
+    }
+  ],
+  "reference-serial": [
+    {
+      "href": "/brand/vacheron/overseas-4500v",
+      "label": "바쉐론 콘스탄틴 오버시즈 4500V 모델 예시"
+    },
+    {
+      "href": "/brand/hublot/classic-fusion-aerofusion-525-ox-0180-lr",
+      "label": "위블로 클래식 퓨전 525.OX.0180.LR 모델 예시"
+    }
+  ],
+  "courier": [
+    {
+      "href": "/region/jeju",
+      "label": "제주 지역 출장·택배 안내"
+    }
+  ],
+  "visit-checklist": [
+    {
+      "href": "/region/jeju",
+      "label": "제주 지역 매입 안내"
+    },
+    {
+      "href": "/guide/disagree",
+      "label": "감정 후 금액에 동의하지 않을 때"
+    }
+  ]
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() { return GUIDES.map((g) => ({ guide: g.slug })); }
 
@@ -32,6 +77,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
     author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name },
     inLanguage: 'ko-KR',
   };
+  const extraLinks = (EXTRA_LINKS[g.slug] ?? []).filter((x) => !g.related.some((r) => r.href === x.href));
   const others = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 5);
   return (
     <>
@@ -72,6 +118,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
             <h2 style={{ marginTop: 40 }}>함께 읽어보면 좋아요</h2>
             <div className="chips" style={{ marginTop: 0 }}>
               {g.related.map((r) => <Link key={r.href} href={r.href}>{r.label}</Link>)}
+              {extraLinks.map((r) => <Link key={r.href} href={r.href}>{r.label}</Link>)}
             </div>
             <h2 style={{ marginTop: 40 }}>다른 가이드</h2>
             {others.map((x) => (

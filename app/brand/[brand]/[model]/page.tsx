@@ -31,6 +31,39 @@ const HERO: Record<string, { img: string; pos?: string }> = {
   'yacht-master-226658': { img: '/images/hero/ym-226658.jpg', pos: '55% center' },
 };
 
+const MODEL_FAMILY: Record<string, string> = {
+  "submariner-126613lb": "submariner",
+  "submariner-126613ln": "submariner",
+  "gmt-master-ii-126710blnr": "gmt-master",
+  "datejust-126233": "datejust",
+  "datejust-178384": "datejust",
+  "daytona-126508": "daytona",
+  "sky-dweller-326238": "sky-dweller",
+  "yacht-master-226627": "yacht-master",
+  "yacht-master-226658": "yacht-master",
+  "seamaster-diver-300m-212-30-41-20-01-003": "seamaster",
+  "speedmaster-57-332-10-41-51-01-001": "speedmaster",
+  "speedmaster-moonwatch-snoopy": "speedmaster",
+  "santos-w2sa0009": "santos",
+  "santos-w2sa0030": "santos",
+  "santos-dumont-w2sa0034": "santos",
+  "tank-francaise-w51004q4": "tank",
+  "santos-wssa0018": "santos",
+  "santos-wssa0039": "santos",
+  "tank-must-wsta0136": "tank",
+  "nautilus-5711-1r": "nautilus",
+  "nautilus-5811-1g": "nautilus",
+  "nautilus-chronograph-5980-1r": "nautilus",
+  "overseas-4500v": "overseas",
+  "portugieser-chronograph-iw371624": "portugieser",
+  "portugieser-42-iw501705": "portugieser",
+  "portofino-iw356523": "portofino",
+  "el-primero-03-3300-3600": "el-primero",
+  "classic-fusion-aerofusion-525-ox-0180-lr": "classic-fusion",
+  "j12-h0682": "j12",
+  "laureato-panda": "laureato"
+};
+
 export const dynamicParams = false;
 export function generateStaticParams() { return MODELS.map((m) => ({ brand: m.brand, model: m.slug })); }
 
@@ -63,7 +96,9 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
   const b = brandBySlug(brand); const m = modelBy(brand, model); if (!b || !m) notFound();
   const t = `${b.name} ${modelTitle(m)}`;
   const path = `/brand/${b.slug}/${m.slug}`;
-  const others = modelsOf(b.slug).filter((x) => x.slug !== m.slug).slice(0, 6);
+  const siblings = modelsOf(b.slug).filter((x) => x.slug !== m.slug);
+  const sameFamily = siblings.filter((x) => MODEL_FAMILY[x.slug] === MODEL_FAMILY[m.slug] && MODEL_FAMILY[m.slug]);
+  const others = [...sameFamily, ...siblings.slice(0, 6).filter((x) => !sameFamily.some((y) => y.slug === x.slug))];
   const st = MODEL_STORIES[m.slug];
   const bs = BRAND_STORIES[b.slug];
   const market = marketOf(m.slug, 2);
@@ -76,7 +111,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
   return (
     <>
       <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '브랜드', path: '/brand' }, { name: b.name, path: `/brand/${b.slug}` }, { name: modelTitle(m), path }]), faqLd(faq)]} />
-      <SubHero img={HERO[m.slug]?.img ?? b.hero} pos={HERO[m.slug]?.pos ?? b.pos} crumbs={[{ name: '홈', href: '/' }, { name: b.name, href: `/brand/${b.slug}` }, { name: m.name }]} eyebrow={m.nick ? `${b.name} ${m.nick}` : `${b.name} 매입 시세`} title={modelTitle(m)} />
+      <SubHero img={HERO[m.slug]?.img ?? b.hero} pos={HERO[m.slug]?.pos ?? b.pos} crumbs={[{ name: '홈', href: '/' }, { name: '브랜드', href: '/brand' }, { name: b.name, href: `/brand/${b.slug}` }, { name: modelTitle(m) }]} eyebrow={m.nick ? `${b.name} ${m.nick}` : `${b.name} 매입 시세`} title={modelTitle(m)} />
       <main className="white">
         <div className="wrap two">
           <article>

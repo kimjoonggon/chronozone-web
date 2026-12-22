@@ -17,6 +17,42 @@ import { typeOf, whoText, meetText, popularFor, NOBOX, pick, hash, josa } from '
 import { marketOf, WAIT_TEXT } from '@/lib/common';
 import { SellMethods, Dispatch } from '@/components/SellMethods';
 
+const EXTRA_LINKS: Record<string, { href: string; label: string }[]> = {
+  "seongnam": [
+    {
+      "href": "/region/gwangju-gyeonggi",
+      "label": "경기 광주"
+    }
+  ],
+  "hanam": [
+    {
+      "href": "/region/gwangju-gyeonggi",
+      "label": "경기 광주"
+    }
+  ],
+  "yongin": [
+    {
+      "href": "/region/gwangju-gyeonggi",
+      "label": "경기 광주"
+    }
+  ]
+};
+
+/** Only existing parent pages, with cycle protection. */
+function regionAncestors(region: NonNullable<ReturnType<typeof regionBySlug>>) {
+  const result: NonNullable<ReturnType<typeof regionBySlug>>[] = [];
+  const seen = new Set([region.slug]);
+  let slug = region.parent;
+  while (slug && !seen.has(slug)) {
+    const item = regionBySlug(slug);
+    if (!item) break;
+    seen.add(slug);
+    result.unshift(item);
+    slug = item.parent;
+  }
+  return result;
+}
+
 export const dynamicParams = false;
 export function generateStaticParams() { return REGIONS.map((r) => ({ region: r.slug })); }
 
@@ -80,9 +116,11 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   </>);
   const t = typeOf(r);
   const hero = heroOf(r.slug);
-  const parent = r.parent ? regionBySlug(r.parent) : undefined;
+  const ancestors = regionAncestors(r);
+  const parent = ancestors[ancestors.length - 1];
   const children = REGIONS.filter((x) => x.parent === r.slug);
   const near = r.near.map((s) => regionBySlug(s)).filter((x): x is NonNullable<typeof x> => !!x);
+  const extraLinks = (EXTRA_LINKS[r.slug] ?? []).filter((x) => ![...ancestors, ...children, ...near].some((a) => x.href === `/region/${a.slug}`));
   const path = `/region/${r.slug}`;
   const market = marketOf(r.slug, 1);
   const popular = popularFor(r);
@@ -98,11 +136,11 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   return (
     <>
       <JsonLd graph={[
-        breadcrumbLd([{ name: '홈', path: '/' }, { name: '지역', path: '/region' }, ...(parent ? [{ name: parent.name, path: `/region/${parent.slug}` }] : []), { name: n, path }]),
+        breadcrumbLd([{ name: '홈', path: '/' }, { name: '지역', path: '/region' }, ...ancestors.map((a) => ({ name: a.name, path: `/region/${a.slug}` })), { name: n, path }]),
         faqLd(faq),
       ]} />
       <SubHero img={hero.img} pos={hero.pos}
-        crumbs={[{ name: '홈', href: '/' }, { name: '지역', href: '/region' }, ...(parent ? [{ name: parent.name, href: `/region/${parent.slug}` }] : []), { name: n }]}
+        crumbs={[{ name: '홈', href: '/' }, { name: '지역', href: '/region' }, ...ancestors.map((a) => ({ name: a.name, href: `/region/${a.slug}` })), { name: n }]}
         eyebrow={`${n} 시계 매입`} title={regionTitle(n, r.slug)} />
       <main className="white">
         <div className="wrap two">
@@ -157,13 +195,14 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
               {BRANDS.slice(0, 8).map((b, i) => <Link key={b.slug} href={`/brand/${b.slug}`} className={i === 0 ? 'on' : ''}>{b.name}</Link>)}
             </div>
 
-            {(parent || children.length > 0 || near.length > 0) && (
+            {(parent || children.length > 0 || near.length > 0 || extraLinks.length > 0) && (
               <>
                 <h2 style={{ marginTop: 40 }}>가까운 지역도 함께 보세요</h2>
                 <div className="chips" style={{ marginTop: 0 }}>
                   {parent && <Link href={`/region/${parent.slug}`} className="on">{parent.name}</Link>}
                   {children.map((c) => <Link key={c.slug} href={`/region/${c.slug}`}>{c.name}</Link>)}
                   {near.filter((x) => x.slug !== parent?.slug).map((x) => <Link key={x.slug} href={`/region/${x.slug}`}>{x.name}</Link>)}
+                  {extraLinks.map((x) => <Link key={x.href} href={x.href}>{x.label}</Link>)}
                   <Link href="/region">전체 지역</Link>
                 </div>
               </>

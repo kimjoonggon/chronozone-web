@@ -1,3 +1,4 @@
+import { CZ_ARTICLES } from '@/lib/czArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
@@ -30,6 +31,10 @@ export default function GuideIndex() {
               </Link>
             ))}
           </div>
+          <section aria-label="새로운 매입 가이드">
+            <h2>새로운 매입 가이드</h2>
+            <div className="cbd">{CZ_ARTICLES.map(a=><Link key={a.slug} href={'/guide/articles/'+a.slug} className="cb g"><b>{a.title}</b><small>{a.summary}</small><span>읽어보기 ›</span></Link>)}</div>
+          </section>
 </Sections>
         </div>
       </main>

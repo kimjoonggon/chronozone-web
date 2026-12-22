@@ -1,3 +1,4 @@
+import { CZ_ARTICLES } from '@/lib/czArticles';
 import { CONTENT_MODIFIED } from '@/lib/siteDates';
 import { hash } from '@/lib/regionContent';
 import type { MetadataRoute } from 'next';
@@ -27,5 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u('/condition', 0.7), ...CONDITIONS.map((c) => u(`/condition/${c.slug}`, 0.7)),
     u('/guide', 0.6), ...GUIDES.map((g) => u(`/guide/${g.slug}`, 0.6)),
     u('/estimate', 0.7),
+    ...CZ_ARTICLES.map(a => ({url: SITE.url+'/guide/articles/'+a.slug,lastModified:a.published,changeFrequency:'monthly' as const,priority:0.6,images:a.images.map(p=>SITE.url+p)})),
   ];
 }

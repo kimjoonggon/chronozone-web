@@ -12,7 +12,7 @@ import { FixedContact } from '@/components/ContactButtons';
 import { CONDITIONS, conditionBySlug } from '@/lib/conditions';
 import { BRANDS } from '@/lib/brands';
 import { CONDITION_DECISION } from '@/lib/contentDecision';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return CONDITIONS.map((c) => ({ condition: c.slug })); }
@@ -20,11 +20,7 @@ export function generateStaticParams() { return CONDITIONS.map((c) => ({ conditi
 export async function generateMetadata({ params }: { params: Promise<{ condition: string }> }): Promise<Metadata> {
   const { condition } = await params;
   const c = conditionBySlug(condition); if (!c) return {};
-  return {
-    title: c.title,
-    description: `${c.name}도 매입 문의가 가능해요. 상태별 확인 방법과 사진 준비, 매입 견적을 비교할 때 필요한 기준을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입.`,
-    alternates: { canonical: `/condition/${c.slug}` },
-  };
+  return pageMeta(`/condition/${c.slug}`, c.title, `${c.name}도 매입 문의가 가능해요. 상태별 확인 방법과 사진 준비, 매입 견적을 비교할 때 필요한 기준을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입.`, '/images/list/list-condition.jpg');
 }
 
 export default async function ConditionPage({ params }: { params: Promise<{ condition: string }> }) {
@@ -39,7 +35,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ cond
   const path = `/condition/${c.slug}`;
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '상태별', path: '/condition' }, { name: c.name, path }]), faqLd(faq)]} />
+      <JsonLd graph={[webPageLd(await generateMetadata({ params })), breadcrumbLd([{ name: '홈', path: '/' }, { name: '상태별', path: '/condition' }, { name: c.name, path }]), faqLd(faq)]} />
       <SubHero img="/images/list/list-condition.jpg" pos={c.pos} crumbs={[{ name: '홈', href: '/' }, { name: '상태별', href: '/condition' }, { name: c.name }]} eyebrow={c.name} title={c.title} />
       <main className="white">
         <div className="wrap two">

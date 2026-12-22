@@ -6,18 +6,14 @@ import Sections from '@/components/Sections';
 import JsonLd from '@/components/JsonLd';
 import { FixedContact } from '@/components/ContactButtons';
 import { GUIDES } from '@/lib/guides';
-import { breadcrumbLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: '시계 팔기 전에 읽어보세요, 매입 가이드 모음',
-  description: '개인거래와 매입업체 비교, 지금 팔지 기다릴지, 매입 절차, 택배 매입, 정품 확인까지 시계를 팔기 전에 궁금한 점을 정리했어요.',
-  alternates: { canonical: '/guide' },
-};
+export const metadata: Metadata = pageMeta('/guide', '시계 팔기 전에 읽어보세요, 매입 가이드 모음', '개인거래와 매입업체 비교, 지금 팔지 기다릴지, 매입 절차, 택배 매입, 정품 확인까지 시계를 팔기 전에 궁금한 점을 정리했어요.', '/images/list/list-guide.jpg');
 
 export default function GuideIndex() {
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '가이드', path: '/guide' }])]} />
+      <JsonLd graph={[webPageLd(metadata, 'CollectionPage'), breadcrumbLd([{ name: '홈', path: '/' }, { name: '가이드', path: '/guide' }])]} />
       <SubHero img="/images/list/list-guide.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '가이드' }]} eyebrow="매입 가이드" title="시계 팔기 전에 궁금한 점" />
       <main className="white">
         <div className="wrap">

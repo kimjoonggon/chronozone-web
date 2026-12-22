@@ -10,7 +10,7 @@ import QuoteBox from '@/components/QuoteBox';
 import { FixedContact } from '@/components/ContactButtons';
 import { REGIONS, regionBySlug } from '@/lib/regions';
 import { BRANDS } from '@/lib/brands';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 import { regionTitle } from '@/lib/titles';
 import { popularFor, NOBOX, pick, hash, josa } from '@/lib/regionContent';
 import { REGION_DECISION } from '@/lib/contentDecision';
@@ -63,11 +63,7 @@ const heroOf = (slug: string) => { const h = hash(slug); return { img: `/images/
 export async function generateMetadata({ params }: { params: Promise<{ region: string }> }): Promise<Metadata> {
   const { region } = await params;
   const r = regionBySlug(region); if (!r) return {};
-  return {
-    title: regionTitle(r.name, r.slug),
-    description: `${r.name}에서 롤렉스와 명품시계를 팔 때 궁금한 점, 지역별 상담 위치와 매입 견적 비교, 진행 순서를 정리했어요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 당일 현금 지급 또는 즉시 이체가 가능해요.`,
-    alternates: { canonical: `/region/${r.slug}` },
-  };
+  return pageMeta(`/region/${r.slug}`, regionTitle(r.name, r.slug), `${r.name}에서 롤렉스와 명품시계를 팔 때 궁금한 점, 지역별 상담 위치와 매입 견적 비교, 진행 순서를 정리했어요. 사진 2~3장이면 대략적인 시세를 바로 안내하고, 당일 현금 지급 또는 즉시 이체가 가능해요.`, heroOf(r.slug).img);
 }
 
 
@@ -97,7 +93,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
 
   return (
     <>
-      <JsonLd graph={[
+      <JsonLd graph={[webPageLd(await generateMetadata({ params })), 
         breadcrumbLd([{ name: '홈', path: '/' }, { name: '지역', path: '/region' }, ...ancestors.map((a) => ({ name: a.name, path: `/region/${a.slug}` })), { name: n, path }]),
         faqLd(faq),
       ]} />

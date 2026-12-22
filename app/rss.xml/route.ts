@@ -1,3 +1,4 @@
+import { RSS_DATES } from '@/lib/siteDates';
 import { SITE } from '@/lib/site';
 import { GUIDES } from '@/lib/guides';
 
@@ -7,14 +8,13 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /** 네이버 서치어드바이저 RSS 제출용 (가이드 글 기준) */
 export function GET() {
-  const date = new Date().toUTCString();
   const items = GUIDES.map((g) => `
     <item>
       <title>${esc(g.title)}</title>
       <link>${SITE.url}/guide/${g.slug}</link>
       <guid>${SITE.url}/guide/${g.slug}</guid>
       <description>${esc(g.summary)}</description>
-      <pubDate>${date}</pubDate>
+      ${RSS_DATES[g.slug] ? '<pubDate>' + esc(RSS_DATES[g.slug]) + '</pubDate>' : ''}
     </item>`).join('');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>

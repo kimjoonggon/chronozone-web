@@ -1,3 +1,4 @@
+import SiteImage from '@/components/SiteImage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -10,7 +11,7 @@ import QuoteBox from '@/components/QuoteBox';
 import { FixedContact } from '@/components/ContactButtons';
 import { brandBySlug } from '@/lib/brands';
 import { MODELS, modelBy, modelsOf, modelTitle } from '@/lib/models';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 import { SellMethods, Dispatch } from '@/components/SellMethods';
 import { MODEL_STORIES } from '@/lib/modelStories';
 import { BRAND_STORIES } from '@/lib/brandStories';
@@ -83,12 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
   const { brand, model } = await params;
   const b = brandBySlug(brand); const m = modelBy(brand, model); if (!b || !m) return {};
   const t = `${b.name} ${modelTitle(m)}`;
-  return {
-    title: modelTitleSeo(t, m.slug),
-    description: `${t}${m.nick ? `(${m.nick})` : ''} 매입 시세를 사진 2~3장으로 바로 안내해요. 즉시 현금 지급, 보증서와 박스 없어도 문의 가능.`,
-    alternates: { canonical: `/brand/${b.slug}/${m.slug}` },
-    openGraph: { images: [`/images/models/${b.slug}/${m.slug}/1.jpg`] },
-  };
+  return pageMeta(`/brand/${b.slug}/${m.slug}`, modelTitleSeo(t, m.slug), `${t}${m.nick ? `(${m.nick})` : ''} 매입 시세를 사진 2~3장으로 바로 안내해요. 즉시 현금 지급, 보증서와 박스 없어도 문의 가능.`, `/images/models/${b.slug}/${m.slug}/1.jpg`);
 }
 
 export default async function ModelPage({ params }: { params: Promise<{ brand: string; model: string }> }) {
@@ -110,7 +106,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
   ];
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '브랜드', path: '/brand' }, { name: b.name, path: `/brand/${b.slug}` }, { name: modelTitle(m), path }]), faqLd(faq)]} />
+      <JsonLd graph={[webPageLd(await generateMetadata({ params })), breadcrumbLd([{ name: '홈', path: '/' }, { name: '브랜드', path: '/brand' }, { name: b.name, path: `/brand/${b.slug}` }, { name: modelTitle(m), path }]), faqLd(faq)]} />
       <SubHero img={HERO[m.slug]?.img ?? b.hero} pos={HERO[m.slug]?.pos ?? b.pos} crumbs={[{ name: '홈', href: '/' }, { name: '브랜드', href: '/brand' }, { name: b.name, href: `/brand/${b.slug}` }, { name: modelTitle(m) }]} eyebrow={m.nick ? `${b.name} ${m.nick}` : `${b.name} 매입 시세`} title={modelTitle(m)} />
       <main className="white">
         <div className="wrap two">
@@ -126,7 +122,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
             {st && <p className="body">{st.story}</p>}
             {m.specs.map(([k, v]) => <div key={k} className="row"><b>{k}</b><span>{v}</span></div>)}
             <div className="gal" style={{ marginTop: 28 }}>
-              {(PHOTO_PICK[m.slug] ?? [1, 2]).map((n) => <img key={n} src={`/images/models/${b.slug}/${m.slug}/${n}.jpg`} alt={`${t} 실물 사진 ${n}`} width={600} height={750} loading="lazy" />)}
+              {(PHOTO_PICK[m.slug] ?? [1, 2]).map((n) => <SiteImage key={n} src={`/images/models/${b.slug}/${m.slug}/${n}.jpg`} alt={`${t} 실물 사진 ${n}`} width={600} height={750} sizes="(min-width: 900px) 420px, 46vw" loading="lazy" />)}
             </div>
 
             {st && (

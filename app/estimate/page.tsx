@@ -8,13 +8,9 @@ import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
 import { Dispatch } from '@/components/SellMethods';
 import { BRANDS } from '@/lib/brands';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: '시계 무료 견적, 사진 2~3장이면 대략적인 시세를 알려드려요',
-  description: '롤렉스와 명품시계 매입 견적은 무료예요. 카톡이나 전화로 문의하면 사진으로 1차 견적을 먼저 안내하고, 안 파셔도 괜찮아요. 금액이 맞으면 전국 어디든 일정을 조율해요.',
-  alternates: { canonical: '/estimate' },
-};
+export const metadata: Metadata = pageMeta('/estimate', '시계 무료 견적, 사진 2~3장이면 대략적인 시세를 알려드려요', '롤렉스와 명품시계 매입 견적은 무료예요. 카톡이나 전화로 문의하면 사진으로 1차 견적을 먼저 안내하고, 안 파셔도 괜찮아요. 금액이 맞으면 전국 어디든 일정을 조율해요.', '/images/list/list-estimate.jpg');
 
 const faq = [
   { q: '견적은 정말 무료인가요?', a: '네, 무료예요. 견적만 받아보시고 안 파셔도 괜찮아요.' },
@@ -28,7 +24,7 @@ const faq = [
 export default function EstimatePage() {
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 견적', path: '/estimate' }]), faqLd(faq)]} />
+      <JsonLd graph={[webPageLd(metadata), breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 견적', path: '/estimate' }]), faqLd(faq)]} />
       <SubHero img="/images/list/list-estimate.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '무료 견적' }]} eyebrow="무료 견적" title="사진 2~3장이면 대략적인 시세를 알려드려요" />
       <main className="white">
         <div className="wrap">

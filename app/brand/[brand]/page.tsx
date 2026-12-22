@@ -1,3 +1,4 @@
+import SiteImage from '@/components/SiteImage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -15,7 +16,7 @@ import { BRAND_LINEUP } from '@/lib/brandLineup';
 import { BRAND_POPULAR } from '@/lib/brandPopular';
 import { SITE } from '@/lib/site';
 import { josa } from '@/lib/regionContent';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 import { brandTitle } from '@/lib/titles';
 import { BRAND_DECISION } from '@/lib/contentDecision';
 
@@ -32,12 +33,7 @@ export function generateStaticParams() { return BRANDS.map((b) => ({ brand: b.sl
 export async function generateMetadata({ params }: { params: Promise<{ brand: string }> }): Promise<Metadata> {
   const { brand } = await params;
   const b = brandBySlug(brand); if (!b) return {};
-  return {
-    title: brandTitle(b.name, b.slug),
-    description: `${b.name} 브랜드별 컬렉션과 모델 구분, 매입 견적을 비교할 때 확인할 조건을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입, 보증서와 박스 없어도 문의 가능.`,
-    alternates: { canonical: `/brand/${b.slug}` },
-    openGraph: { images: [b.hero] },
-  };
+  return pageMeta(`/brand/${b.slug}`, brandTitle(b.name, b.slug), `${b.name} 브랜드별 컬렉션과 모델 구분, 매입 견적을 비교할 때 확인할 조건을 정리했어요. 즉시 현금 지급, 전국 당일 출장 매입, 보증서와 박스 없어도 문의 가능.`, b.hero);
 }
 
 export default async function BrandPage({ params }: { params: Promise<{ brand: string }> }) {
@@ -54,13 +50,13 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
   ];
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '브랜드', path: '/brand' }, { name: b.name, path: `/brand/${b.slug}` }]), faqLd(faq)]} />
+      <JsonLd graph={[webPageLd(await generateMetadata({ params })), breadcrumbLd([{ name: '홈', path: '/' }, { name: '브랜드', path: '/brand' }, { name: b.name, path: `/brand/${b.slug}` }]), faqLd(faq)]} />
       <SubHero img={b.hero} pos={b.pos} crumbs={[{ name: '홈', href: '/' }, { name: '브랜드', href: '/brand' }, { name: b.name }]} eyebrow={`${b.name} 매입`} title={brandTitle(b.name, b.slug)} />
       <main className="white">
         <div className="wrap two">
           <article>
 <Sections>
-            <img className="blogo" src={`/logos/${b.slug}.png`} alt={`${b.name} 로고`} height={28} />
+            <SiteImage className="blogo" src={`/logos/${b.slug}.png`} alt={`${b.name} 로고`} height={28} />
 
             {/* 1. 브랜드 한눈에 */}
             <div className="sum"><small>{b.name} 한눈에</small><p>{b.name} 매입 견적은 모델 번호, 소재, 상태, 구성품에 따라 달라져요. 모델명이 보이는 사진 2~3장으로 먼저 예상 견적을 확인하고 실물 확인 후 최종 조건을 비교해 보세요.</p></div>
@@ -105,7 +101,7 @@ export default async function BrandPage({ params }: { params: Promise<{ brand: s
                 <p className="body">아래 모델을 누르면 이야기와 비교 내용을 볼 수 있어요.</p>
                 {models.map((m) => (
                   <Link key={m.slug} href={`/brand/${b.slug}/${m.slug}`} className="mrow">
-                    <img src={`/images/models/${b.slug}/${m.slug}/1.jpg`} alt={`${b.name} ${modelTitle(m)}${m.nick ? ' ' + m.nick : ''}`} width={72} height={72} loading="lazy" />
+                    <SiteImage src={`/images/models/${b.slug}/${m.slug}/1.jpg`} alt={`${b.name} ${modelTitle(m)}${m.nick ? ' ' + m.nick : ''}`} width={72} height={72} sizes="(min-width: 900px) 88px, 72px" loading="lazy" />
                     <div><b>{m.name}</b><small>{[m.ref, m.nick].filter(Boolean).join(', ')}</small></div>
                     <i>›</i>
                   </Link>

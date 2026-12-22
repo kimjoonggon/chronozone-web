@@ -1,3 +1,4 @@
+import { CONTENT_MODIFIED } from '@/lib/siteDates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -12,7 +13,7 @@ import { FixedContact } from '@/components/ContactButtons';
 import { GUIDES, guideBySlug } from '@/lib/guides';
 import { GUIDE_DECISION } from '@/lib/contentDecision';
 import { SITE } from '@/lib/site';
-import { breadcrumbLd, faqLd, abs } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd, abs } from '@/lib/seo';
 
 const EXTRA_LINKS: Record<string, { href: string; label: string }[]> = {
   "process": [
@@ -65,7 +66,7 @@ export function generateStaticParams() { return GUIDES.map((g) => ({ guide: g.sl
 export async function generateMetadata({ params }: { params: Promise<{ guide: string }> }): Promise<Metadata> {
   const { guide } = await params;
   const g = guideBySlug(guide); if (!g) return {};
-  return { title: g.title, description: g.summary, alternates: { canonical: `/guide/${g.slug}` } };
+  return pageMeta(`/guide/${g.slug}`, g.title, g.summary, '/images/list/list-guide.jpg', true);
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ guide: string }> }) {
@@ -75,13 +76,13 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
   const article = {
     '@type': 'Article', headline: g.title, description: g.summary, mainEntityOfPage: abs(path),
     author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name },
-    inLanguage: 'ko-KR',
+    inLanguage: 'ko-KR', image: [abs('/images/list/list-guide.jpg')], dateModified: CONTENT_MODIFIED[path],
   };
   const extraLinks = (EXTRA_LINKS[g.slug] ?? []).filter((x) => !g.related.some((r) => r.href === x.href));
   const others = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 5);
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '가이드', path: '/guide' }, { name: g.cat, path }]), faqLd(g.faq), article]} />
+      <JsonLd graph={[webPageLd(await generateMetadata({ params })), breadcrumbLd([{ name: '홈', path: '/' }, { name: '가이드', path: '/guide' }, { name: g.cat, path }]), faqLd(g.faq), article]} />
       <SubHero img="/images/list/list-guide.jpg" pos={g.pos} crumbs={[{ name: '홈', href: '/' }, { name: '가이드', href: '/guide' }, { name: g.cat }]} eyebrow={g.cat} title={g.title} />
       <main className="white">
         <div className="wrap two">

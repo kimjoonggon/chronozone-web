@@ -7,14 +7,10 @@ import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
 import Faq from '@/components/Faq';
 import { REGIONS } from '@/lib/regions';
-import { breadcrumbLd, faqLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: '지역별 롤렉스 명품시계 매입, 우리 동네에서도 되나요?',
-  description: '서울, 경기, 인천, 광역시 등 전국 어디서든 롤렉스, 명품시계 매입이 가능해요. 출장 또는 택배로 진행하고 사진 2~3장이면 대략적인 시세를 바로 안내해요.',
-  alternates: { canonical: '/region' },
-};
+export const metadata: Metadata = pageMeta('/region', '지역별 롤렉스 명품시계 매입, 우리 동네에서도 되나요?', '서울, 경기, 인천, 광역시 등 전국 어디서든 롤렉스, 명품시계 매입이 가능해요. 출장 또는 택배로 진행하고 사진 2~3장이면 대략적인 시세를 바로 안내해요.', '/images/list/list-region.jpg');
 
 const FAQ = [
   { q: '우리 동네가 목록에 없는데 되나요?', a: '네, 가능해요. 목록은 계속 추가하고 있고, 목록에 없는 지역도 전국 출장 또는 택배로 진행할 수 있어요. 계신 지역을 말씀해 주세요.' },
@@ -28,7 +24,7 @@ const FAQ = [
 export default function RegionIndex() {
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '지역', path: '/region' }]), faqLd(FAQ)]} />
+      <JsonLd graph={[webPageLd(metadata, 'CollectionPage'), breadcrumbLd([{ name: '홈', path: '/' }, { name: '지역', path: '/region' }]), faqLd(FAQ)]} />
       <SubHero img="/images/list/list-region.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '지역' }]} eyebrow="지역별 매입" title="어디서든 당일 매입해요" />
       <main className="white">
         <div className="wrap">

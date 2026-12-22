@@ -7,18 +7,21 @@ import JsonLd from '@/components/JsonLd';
 import { FixedContact, ContactPair } from '@/components/ContactButtons';
 import Faq from '@/components/Faq';
 import { CONDITIONS } from '@/lib/conditions';
-import { breadcrumbLd } from '@/lib/seo';
+import { pageMeta, webPageLd, breadcrumbLd, faqLd } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: '보증서 박스 없는 시계, 고장 난 시계도 매입되나요?',
-  description: '보증서나 박스가 없어도, 스크래치가 있거나 폴리싱을 했어도, 멈췄거나 오버홀을 안 했어도 시계 매입 문의가 가능해요. 상태별로 궁금한 점을 정리했어요.',
-  alternates: { canonical: '/condition' },
-};
+export const metadata: Metadata = pageMeta('/condition', '보증서 박스 없는 시계, 고장 난 시계도 매입되나요?', '보증서나 박스가 없어도, 스크래치가 있거나 폴리싱을 했어도, 멈췄거나 오버홀을 안 했어도 시계 매입 문의가 가능해요. 상태별로 궁금한 점을 정리했어요.', '/images/list/list-condition.jpg');
+
+const CONDITION_FAQ = [
+            { q: '고장 난 시계도 문의할 수 있나요?', a: '네, 가능해요. 멈췄거나 고장 난 상태 그대로 사진을 보내주세요. 수리를 먼저 하지 않으셔도 돼요.' },
+            { q: '폴리싱을 했는데 많이 손해인가요?', a: '폴리싱 여부와 정도에 따라 달라요. 사진으로 케이스 상태를 보고 안내해 드려요.' },
+            { q: '여러 가지가 해당되는데 어디서 보면 되나요?', a: '해당하는 항목을 각각 보셔도 되고, 사진만 먼저 보내주셔도 돼요.' },
+            { q: '안내받은 금액이 마음에 들지 않으면 어떻게 되나요?', a: '팔지 않으셔도 괜찮아요. 견적은 무료예요.' },
+          ];
 
 export default function ConditionIndex() {
   return (
     <>
-      <JsonLd graph={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '상태별', path: '/condition' }])]} />
+      <JsonLd graph={[webPageLd(metadata, 'CollectionPage'), faqLd(CONDITION_FAQ), breadcrumbLd([{ name: '홈', path: '/' }, { name: '상태별', path: '/condition' }])]} />
       <SubHero img="/images/list/list-condition.jpg" crumbs={[{ name: '홈', href: '/' }, { name: '상태별' }]} eyebrow="상태별 매입" title="상태가 어떻든 일단 물어보세요" />
       <main className="white">
         <div className="wrap">
@@ -49,12 +52,7 @@ export default function ConditionIndex() {
           </div>
           <p className="body">잘 찍지 못하셔도 괜찮아요. 보이는 대로만 보내주세요. 부족하면 담당자가 다시 요청드려요.</p>
 
-          <div style={{ marginTop: 40 }}><Faq title="상태별 자주 묻는 질문" items={[
-            { q: '고장 난 시계도 문의할 수 있나요?', a: '네, 가능해요. 멈췄거나 고장 난 상태 그대로 사진을 보내주세요. 수리를 먼저 하지 않으셔도 돼요.' },
-            { q: '폴리싱을 했는데 많이 손해인가요?', a: '폴리싱 여부와 정도에 따라 달라요. 사진으로 케이스 상태를 보고 안내해 드려요.' },
-            { q: '여러 가지가 해당되는데 어디서 보면 되나요?', a: '해당하는 항목을 각각 보셔도 되고, 사진만 먼저 보내주셔도 돼요.' },
-            { q: '안내받은 금액이 마음에 들지 않으면 어떻게 되나요?', a: '팔지 않으셔도 괜찮아요. 견적은 무료예요.' },
-          ]} /></div>
+          <div style={{ marginTop: 40 }}><Faq title="상태별 자주 묻는 질문" items={CONDITION_FAQ} /></div>
 
           <div className="cta-box">
             <b>내 시계 상태, 사진으로 먼저 확인해 보세요</b>

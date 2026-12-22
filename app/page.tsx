@@ -1,3 +1,5 @@
+import SiteImage from '@/components/SiteImage';
+import { pageMeta, webPageLd } from '@/lib/seo';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -31,9 +33,13 @@ const FAQ = [
   { q: '상담은 몇 시까지 가능한가요?', a: '24시간 상담 가능해요. 편한 시간에 카톡으로 사진을 보내주시거나 전화로 문의해 주세요.' },
 ];
 
+export const metadata = pageMeta('/', '롤렉스 명품시계 매입, 내 시계 얼마 받을 수 있을까?', '롤렉스, 오메가, 까르띠에, 파텍필립 등 명품시계 매입 시세를 사진 2~3장으로 바로 안내해요. 즉시 현금 지급, 즉시 이체, 전국 출장, 택배 매입.', '/opengraph-image.jpg', false, '/twitter-image.jpg');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    webPageLd(metadata),
+    { '@type': 'WebSite', '@id': SITE.url + '/#website', url: SITE.url + '/', name: SITE.name, inLanguage: 'ko-KR', publisher: { '@id': SITE.url + '/#business' } },
     {
       '@type': 'LocalBusiness',
       '@id': `${SITE.url}/#business`,
@@ -99,7 +105,7 @@ export default function Home() {
   const guides = HOME_GUIDES.map((s) => GUIDES.find((g) => g.slug === s)!).filter(Boolean);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <HomeEffects />
 
       {/* 1. 히어로 */}
@@ -124,7 +130,7 @@ export default function Home() {
 
       <div className="mq" aria-hidden="true">
         <div className="mq-t">
-          {[...LOGOS, ...LOGOS].map((l, i) => <img key={i} src={`/logos/${l}-w.png`} alt="" height={26} loading="lazy" />)}
+          {[...LOGOS, ...LOGOS].map((l, i) => <SiteImage key={i} src={`/logos/${l}-w.png`} alt="" height={26} loading="lazy" />)}
         </div>
       </div>
 
@@ -141,9 +147,9 @@ export default function Home() {
                 return (
                   <Reveal key={c.slug} delay={(i % 4) * 90}>
                     <Link href={`/brand/${b.slug}`} className="bc">
-                      <img src={c.photo} alt={`${b.name} 매입`} loading="lazy" />
+                      <SiteImage src={c.photo} sizes="(min-width: 900px) 400px, 48vw" alt={`${b.name} 매입`} loading="lazy" />
                       <div className="bc-in">
-                        <img className="bc-logo" src={`/logos/mark/${b.slug}.png`} alt={b.name} loading="lazy" />
+                        <SiteImage className="bc-logo" src={`/logos/mark/${b.slug}.png`} alt={b.name} loading="lazy" />
                         <span className="go" aria-hidden="true">→</span>
                       </div>
                     </Link>
@@ -164,7 +170,7 @@ export default function Home() {
               <Reveal delay={150}>
                 <div className="pc">
                   <div className="pc-img stk">
-                    <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="서브마리너 사진 예시" loading="lazy" />
+                    <SiteImage src="/images/models/rolex/submariner-126613lb/1.jpg" alt="서브마리너 사진 예시" sizes="(min-width: 900px) 400px, 85vw" loading="lazy" />
                   </div>
                   <div className="pc-t"><div className="stp"><em>1</em><b>사진 보내기</b></div><p>정면, 측면, 뒷면 중 2~3장만 카톡으로 보내주세요.</p></div>
                 </div>
@@ -174,9 +180,9 @@ export default function Home() {
                   <div className="pc-img chat">
                     <span className="we">안녕하세요, 크로노존입니다. 정면, 측면, 뒷면 사진 2~3장만 보내주세요.</span>
                     <span className="me ph">
-                      <img src="/images/models/rolex/submariner-126613lb/1.jpg" alt="" loading="lazy" />
-                      <img src="/images/models/rolex/submariner-126613lb/2.jpg" alt="" loading="lazy" />
-                      <img src="/images/models/rolex/submariner-126613lb/3.jpg" alt="" loading="lazy" />
+                      <SiteImage src="/images/models/rolex/submariner-126613lb/1.jpg" alt="" sizes="64px" loading="lazy" />
+                      <SiteImage src="/images/models/rolex/submariner-126613lb/2.jpg" alt="" sizes="64px" loading="lazy" />
+                      <SiteImage src="/images/models/rolex/submariner-126613lb/3.jpg" alt="" sizes="64px" loading="lazy" />
                     </span>
                     <span className="we">확인했어요. 대략적인 시세 먼저 안내드릴게요.</span>
                   </div>
@@ -185,7 +191,7 @@ export default function Home() {
               </Reveal>
               <Reveal delay={450}>
                 <div className="pc">
-                  <div className="pc-img full"><img src="/images/home/step-cash.jpg" alt="당일 지급 현금" loading="lazy" /></div>
+                  <div className="pc-img full"><SiteImage src="/images/home/step-cash.jpg" sizes="(min-width: 900px) 400px, 85vw" alt="당일 지급 현금" loading="lazy" /></div>
                   <div className="pc-t"><div className="stp"><em>3</em><b>당일 지급</b></div><p>동의하시면 출장 또는 택배로 진행하고 당일 지급해요.</p></div>
                 </div>
               </Reveal>
@@ -278,7 +284,7 @@ export default function Home() {
               {CONDITIONS.map((c, i) => (
                 <Reveal key={c.slug} delay={(i % 4) * 90}>
                   <Link href={`/condition/${c.slug}`} className="cc">
-                    <img src={COND_PHOTO[c.slug]} alt={c.name} loading="lazy" />
+                    <SiteImage src={COND_PHOTO[c.slug]} sizes="(min-width: 900px) 320px, 48vw" alt={c.name} loading="lazy" />
                     <div className="cc-in"><b>{c.name}</b><small>{c.short}</small></div>
                   </Link>
                 </Reveal>

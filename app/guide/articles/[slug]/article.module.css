@@ -14,3 +14,11 @@
 .cta{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #dbe2f4;background:#f7f9ff;padding:22px;border-radius:14px;margin:30px 0}.cta strong{display:block;font-size:19px;line-height:1.45}.cta p{font-size:14px;color:#4b5565;margin:6px 0 0}.cta a{min-width:150px;min-height:48px;flex-shrink:0}.end{background:#eaf0ff;border-color:#c8d5ff}
 .faq{margin:46px 0}.faq details{border-bottom:1px solid #e5e7eb;padding:14px 0}.faq summary{font-weight:700;cursor:pointer}.faq p{margin:10px 0;color:#384153}.related{background:#f5f6f8;border-radius:16px;padding:24px;display:grid;gap:12px}.related a{color:#2446dc;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:640px){.top{height:64px}.main{padding:26px 20px 70px}.main h1{font-size:32px}.answer{padding:18px}.section{margin:38px 0}.cta{display:block;padding:19px}.cta a{width:100%;margin-top:14px}.photo img{max-height:320px}.toc{gap:7px}.toc a{font-size:13px}}
+
+/* 05D: scoped light-header contrast and accessible CTA buttons. */
+.top :global(.menu){color:#344054}
+.top :global(.menu a){color:#344054}
+.top :global(.menu a:hover),.top :global(.menu a:focus-visible){color:#2446dc}
+.cta a{min-width:150px;width:auto;padding:12px 18px;line-height:1.35;white-space:normal;text-align:center;box-sizing:border-box}
+.cta a:focus-visible,.toc a:focus-visible,.related a:focus-visible{outline:2px solid #2446dc;outline-offset:3px}
+@media(max-width:640px){.cta a{width:100%;min-width:0;min-height:48px}.main{max-width:100%;overflow-wrap:anywhere}.toc a{max-width:100%}}

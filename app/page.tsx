@@ -45,7 +45,7 @@ const jsonLd = {
       '@id': `${SITE.url}/#business`,
       name: SITE.name,
       url: SITE.url,
-      telephone: '+82-70-5252-8679',
+      telephone: '+82-' + SITE.phone.replace(/^0/, ''),
       image: `${SITE.url}/images/home/home-hero.jpg`,
       address: { '@type': 'PostalAddress', streetAddress: '동수북로 172, 4층', addressLocality: '부평구', addressRegion: '인천광역시', addressCountry: 'KR' },
       areaServed: { '@type': 'Country', name: '대한민국' },

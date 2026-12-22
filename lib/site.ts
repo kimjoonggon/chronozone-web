@@ -1,9 +1,9 @@
 export const SITE = {
   url: 'https://chronozone.kr',
   name: '크로노존',
-  phone: '070-5252-8679',
-  phoneHref: 'tel:07052528679',
-  kakao: 'http://pf.kakao.com/chronozone_chat',
+  phone: '010-9434-2535',
+  phoneHref: 'tel:01094342535',
+  kakao: 'http://pf.kakao.com/_xlLxaxnX/chat',
   address: '인천광역시 부평구 동수북로 172, 4층(부평동)',
   bizNo: '297-07-03032',
 };

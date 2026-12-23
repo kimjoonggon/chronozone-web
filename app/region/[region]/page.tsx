@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -168,7 +169,7 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
           </article>
           <QuoteBox title={`${n}에서 얼마 받을까?`} />
         </div>
-      </main>
+      <RelatedArticles path={'/region/'+region}/></main>
       <Footer />
       <FixedContact />
     </>

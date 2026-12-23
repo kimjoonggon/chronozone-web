@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import { CONTENT_MODIFIED } from '@/lib/siteDates';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -125,7 +126,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
           </article>
           <QuoteBox title="내 시계, 얼마 받을까?" />
         </div>
-      </main>
+      <RelatedArticles path={'/guide/'+guide}/></main>
       <Footer />
       <FixedContact />
     </>

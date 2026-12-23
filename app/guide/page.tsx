@@ -1,4 +1,4 @@
-import { CZ_ARTICLES } from '@/lib/czArticles';
+import { entries, activeCategories, categories, archivePath } from '@/lib/czArchive';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
@@ -31,9 +31,9 @@ export default function GuideIndex() {
               </Link>
             ))}
           </div>
-          <section aria-label="새로운 매입 가이드">
+          <section aria-label="새로운 매입 가이드"><nav aria-label="매입 글 분류" style={{display:"flex",gap:16,flexWrap:"wrap",marginBlock:20}}>{activeCategories().map(k=><Link key={k} href={archivePath(k,1)}>{categories[k]}</Link>)}</nav>
             <h2>새로운 매입 가이드</h2>
-            <div className="cbd">{CZ_ARTICLES.map(a=><Link key={a.slug} href={'/guide/articles/'+a.slug} className="cb g"><b>{a.title}</b><small>{a.summary}</small><span>읽어보기 ›</span></Link>)}</div>
+            <div className="cbd">{entries("all").slice(0,12).map(a=><Link key={a.slug} href={'/guide/articles/'+a.slug} className="cb g"><b>{a.title}</b><small>{a.summary}</small><span>읽어보기 ›</span></Link>)}</div>{entries("all").length>12&&<Link href={archivePath("all",2)}>다음 글 목록 →</Link>}
           </section>
 </Sections>
         </div>

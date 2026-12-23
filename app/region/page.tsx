@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import type { Metadata } from 'next';
 import SubHero from '@/components/SubHero';
 import Footer from '@/components/Footer';
@@ -80,7 +81,7 @@ export default function RegionIndex() {
           </div>
 </Sections>
         </div>
-      </main>
+      <RelatedArticles path={'/region'}/></main>
       <Footer />
       <FixedContact kakaoLabel="카톡 문의" telLabel="전화 문의" />
     </>

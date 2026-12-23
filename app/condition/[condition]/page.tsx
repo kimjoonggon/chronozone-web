@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -85,7 +86,7 @@ export default async function ConditionPage({ params }: { params: Promise<{ cond
           </article>
           <QuoteBox title="내 시계, 얼마 받을까?" />
         </div>
-      </main>
+      <RelatedArticles path={'/condition/'+condition}/></main>
       <Footer />
       <FixedContact />
     </>

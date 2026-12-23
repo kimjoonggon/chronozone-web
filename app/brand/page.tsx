@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import SiteImage from '@/components/SiteImage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -30,7 +31,7 @@ export default function BrandIndex() {
           </div>
 </Sections>
         </div>
-      </main>
+      <RelatedArticles path={'/brand'}/></main>
       <Footer />
       <FixedContact kakaoLabel="카톡 문의" telLabel="전화 문의" />
     </>

@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import SiteImage from '@/components/SiteImage';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -165,7 +166,7 @@ export default async function ModelPage({ params }: { params: Promise<{ brand: s
           </article>
           <QuoteBox title={`이 ${m.name}, 얼마 받을까?`} />
         </div>
-      </main>
+      <RelatedArticles path={'/brand/'+brand+'/'+model}/></main>
       <Footer />
       <FixedContact />
     </>

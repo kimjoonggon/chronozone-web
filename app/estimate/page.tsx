@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
@@ -67,7 +68,7 @@ export default function EstimatePage() {
           </div>
 </Sections>
         </div>
-      </main>
+      <RelatedArticles path={'/estimate'}/></main>
       <Footer />
       <FixedContact />
     </>

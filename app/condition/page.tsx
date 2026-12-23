@@ -1,3 +1,4 @@
+import RelatedArticles from '@/components/RelatedArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SubHero from '@/components/SubHero';
@@ -61,7 +62,7 @@ export default function ConditionIndex() {
           </div>
 </Sections>
         </div>
-      </main>
+      <RelatedArticles path={'/condition'}/></main>
       <Footer />
       <FixedContact kakaoLabel="카톡 문의" telLabel="전화 문의" />
     </>
